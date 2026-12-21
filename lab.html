@@ -4,15 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<meta name="theme-color" content="#f5f4ed">
+<meta name="description" content="Explore finance, business analytics, marketing and operations projects by Ronak Studio.">
+
 <title>Projects | Ronak Studio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
-
 :root {
   --dark:#20231f;
   --cream:#f5f4ed;
@@ -20,6 +21,7 @@
   --green:#829d3b;
   --muted:#77796f;
   --line:#deded5;
+  --white:#fff;
 }
 
 * {
@@ -28,9 +30,7 @@
   box-sizing:border-box;
 }
 
-html {
-  scroll-behavior:smooth;
-}
+html { scroll-behavior:smooth; }
 
 body {
   background:var(--cream);
@@ -44,6 +44,8 @@ a {
   text-decoration:none;
 }
 
+button { font:inherit; }
+
 /* NAVIGATION */
 
 nav {
@@ -54,9 +56,9 @@ nav {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  border-bottom:1px solid var(--line);
-  background:rgba(245,244,237,.9);
+  background:rgba(245,244,237,.92);
   backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
   transition:.3s;
 }
 
@@ -94,11 +96,12 @@ nav.scrolled {
   transition:.3s;
 }
 
-.nav-links a:hover::after {
+.nav-links a:hover::after,
+.nav-links a.active::after {
   width:100%;
 }
 
-/* CONTAINER */
+/* COMMON */
 
 .container {
   max-width:1200px;
@@ -117,7 +120,20 @@ nav.scrolled {
   font-family:'DM Mono',monospace;
   font-size:11px;
   letter-spacing:3px;
+  margin-bottom:23px;
+}
+
+.section-title {
+  font-size:clamp(35px,5vw,58px);
+  letter-spacing:-2px;
+  line-height:1.15;
   margin-bottom:25px;
+}
+
+.section-title span {
+  color:var(--green);
+  font-family:'Playfair Display',serif;
+  font-style:italic;
 }
 
 /* HERO */
@@ -125,11 +141,11 @@ nav.scrolled {
 .hero {
   position:relative;
   overflow:hidden;
-  padding-top:110px;
-  padding-bottom:100px;
+  padding-top:115px;
+  padding-bottom:115px;
 }
 
-.aurora {
+.hero-glow {
   position:absolute;
   width:450px;
   height:450px;
@@ -138,16 +154,18 @@ nav.scrolled {
   filter:blur(110px);
   right:-100px;
   top:0;
-  z-index:-1;
-  animation:aurora 8s infinite alternate ease-in-out;
+  pointer-events:none;
+  animation:glowMove 8s infinite alternate;
 }
 
-@keyframes aurora {
-  from {transform:translate(0,0);}
-  to {transform:translate(-120px,100px);}
+@keyframes glowMove {
+  from { transform:translate(0,0); }
+  to { transform:translate(-100px,90px); }
 }
 
 .hero-content {
+  position:relative;
+  z-index:1;
   max-width:850px;
 }
 
@@ -167,7 +185,7 @@ nav.scrolled {
 
 .hero-description {
   max-width:700px;
-  font-size:16px;
+  font-size:15px;
   line-height:2;
   color:#686a62;
   animation:fadeUp .9s .3s both;
@@ -182,6 +200,7 @@ nav.scrolled {
 }
 
 .btn {
+  display:inline-block;
   padding:16px 24px;
   font-size:11px;
   font-weight:700;
@@ -221,13 +240,8 @@ nav.scrolled {
   border-right:1px solid var(--line);
 }
 
-.stat:first-child {
-  padding-left:0;
-}
-
-.stat:last-child {
-  border:none;
-}
+.stat:first-child { padding-left:0; }
+.stat:last-child { border:none; }
 
 .stat strong {
   display:block;
@@ -250,19 +264,6 @@ nav.scrolled {
   grid-template-columns:1fr 1fr;
   gap:80px;
   align-items:start;
-}
-
-.section-title {
-  font-size:clamp(35px,5vw,55px);
-  letter-spacing:-2px;
-  line-height:1.15;
-  margin-bottom:25px;
-}
-
-.section-title span {
-  color:var(--green);
-  font-family:'Playfair Display',serif;
-  font-style:italic;
 }
 
 .intro-text p {
@@ -290,9 +291,7 @@ nav.scrolled {
   margin-bottom:20px;
 }
 
-.intro-box ul {
-  list-style:none;
-}
+.intro-box ul { list-style:none; }
 
 .intro-box li {
   padding:12px 0;
@@ -317,12 +316,49 @@ nav.scrolled {
   justify-content:space-between;
   align-items:end;
   gap:25px;
-  margin-bottom:45px;
+  margin-bottom:35px;
 }
 
 .projects-heading p {
   color:var(--muted);
   font-size:13px;
+  max-width:280px;
+  line-height:1.8;
+}
+
+/* FILTERS */
+
+.filter-area {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:35px;
+}
+
+.filter-btn {
+  padding:11px 17px;
+  border:1px solid #d1d3c6;
+  background:transparent;
+  color:#66685f;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background:var(--dark);
+  border-color:var(--dark);
+  color:var(--lime);
+  transform:translateY(-2px);
+}
+
+.filter-count {
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  opacity:.7;
+  margin-left:5px;
 }
 
 /* PROJECT GRID */
@@ -339,7 +375,7 @@ nav.scrolled {
   isolation:isolate;
   background:var(--cream);
   padding:35px;
-  min-height:365px;
+  min-height:370px;
   border:1px solid #deded5;
   display:flex;
   flex-direction:column;
@@ -363,14 +399,16 @@ nav.scrolled {
   pointer-events:none;
 }
 
-.project-card:hover::before {
-  opacity:1;
-}
+.project-card:hover::before { opacity:1; }
 
 .project-card:hover {
   transform:translateY(-8px);
   border-color:#b8d66a;
   box-shadow:0 18px 40px rgba(32,35,31,.08);
+}
+
+.project-card.hidden {
+  display:none;
 }
 
 .project-top {
@@ -449,6 +487,14 @@ nav.scrolled {
 .project-link:hover {
   color:var(--green);
   padding-left:5px;
+}
+
+.empty-message {
+  display:none;
+  padding:40px;
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
 }
 
 /* PROCESS */
@@ -542,6 +588,11 @@ nav.scrolled {
   margin:0 auto 20px;
 }
 
+.cta h2 span {
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+}
+
 .cta p {
   max-width:550px;
   margin:auto;
@@ -600,16 +651,16 @@ footer {
 .footer-links {
   display:flex;
   gap:25px;
+  flex-wrap:wrap;
 }
 
 .footer-links a {
   color:#c4c5bd;
   font-size:12px;
+  transition:.3s;
 }
 
-.footer-links a:hover {
-  color:var(--lime);
-}
+.footer-links a:hover { color:var(--lime); }
 
 .footer-bottom {
   display:flex;
@@ -626,7 +677,7 @@ footer {
 
 .reveal {
   opacity:0;
-  transform:translateY(35px);
+  transform:translateY(30px);
   transition:opacity .8s ease,transform .8s ease;
 }
 
@@ -651,36 +702,25 @@ footer {
 /* RESPONSIVE */
 
 @media(max-width:850px) {
-
-  .intro-grid {
-    gap:35px;
-  }
-
-  .process-grid {
-    grid-template-columns:repeat(2,1fr);
-  }
-
+  .intro-grid { gap:35px; }
+  .process-grid { grid-template-columns:repeat(2,1fr); }
 }
 
 @media(max-width:650px) {
-
   nav {
     padding:18px 20px;
     flex-wrap:wrap;
     gap:15px;
   }
 
-  .logo {
-    font-size:16px;
-  }
+  .logo { font-size:16px; }
 
   .nav-links {
     gap:13px;
+    flex-wrap:wrap;
   }
 
-  .nav-links a {
-    font-size:10px;
-  }
+  .nav-links a { font-size:10px; }
 
   .container {
     padding-left:22px;
@@ -697,17 +737,11 @@ footer {
     padding-bottom:70px;
   }
 
-  .hero h1 {
-    letter-spacing:-4px;
-  }
+  .hero h1 { letter-spacing:-4px; }
 
-  .hero-description {
-    font-size:14px;
-  }
+  .hero-description { font-size:14px; }
 
-  .stats {
-    grid-template-columns:1fr;
-  }
+  .stats { grid-template-columns:1fr; }
 
   .stat {
     padding:18px 0;
@@ -715,53 +749,44 @@ footer {
     border-bottom:1px solid var(--line);
   }
 
-  .stat:last-child {
-    border:none;
-  }
+  .stat:last-child { border:none; }
 
   .intro-grid {
     grid-template-columns:1fr;
     gap:30px;
   }
 
-  .projects-heading {
-    display:block;
-  }
+  .intro-box { padding:28px; }
 
-  .projects-heading p {
-    margin-top:10px;
-  }
+  .projects-heading { display:block; }
 
-  .project-grid {
-    grid-template-columns:1fr;
-  }
+  .projects-heading p { margin-top:10px; }
+
+  .project-grid { grid-template-columns:1fr; }
 
   .project-card {
     padding:28px;
     min-height:350px;
   }
 
-  .process-grid {
-    grid-template-columns:1fr 1fr;
-  }
+  .process-grid { grid-template-columns:1fr 1fr; }
 
-  .note {
-    padding:40px 25px;
-  }
+  .note { padding:40px 25px; }
+
+  .note h2 { font-size:28px; }
 
   .footer-top {
     align-items:flex-start;
     flex-direction:column;
   }
+}
 
-  .footer-links {
-    flex-wrap:wrap;
-  }
-
+@media(max-width:400px) {
+  .process-grid { grid-template-columns:1fr; }
+  .filter-btn { font-size:10px; padding:10px 12px; }
 }
 
 @media(prefers-reduced-motion:reduce) {
-
   *,
   *::before,
   *::after {
@@ -774,9 +799,7 @@ footer {
     opacity:1;
     transform:none;
   }
-
 }
-
 </style>
 </head>
 
@@ -793,20 +816,19 @@ footer {
   <div class="nav-links">
     <a href="introduction.html">Home</a>
     <a href="introduction.html#about">About</a>
-    <a href="lab.html">Projects</a>
+    <a href="lab.html" class="active">Projects</a>
     <a href="introduction.html#contact">Contact</a>
   </div>
 
 </nav>
 
+<main>
 
 <!-- HERO -->
 
-<main>
-
 <section class="hero container">
 
-  <div class="aurora"></div>
+  <div class="hero-glow"></div>
 
   <div class="hero-content">
 
@@ -820,24 +842,20 @@ footer {
     </h1>
 
     <p class="hero-description">
+      Welcome to my project collection — a space where I explore
+      the connection between finance, business, analytics,
+      marketing and technology.
 
-      Welcome to my project collection — a space where I
-      explore the connection between finance, business,
-      analytics, marketing and technology.
+      Each project begins with a practical question or business
+      challenge. Through research, analysis and experimentation,
+      I explore how information can be transformed into useful
+      tools and meaningful insights.
 
-      Each project starts with a practical question or
-      business challenge. Through research, analysis and
-      experimentation, I explore how information can be
-      transformed into useful tools and meaningful insights.
-
-      These projects represent my learning process,
-      my curiosity and my interest in solving problems
-      through structured thinking.
-
+      These projects represent my learning process, curiosity
+      and interest in solving problems through structured thinking.
     </p>
 
     <div class="hero-buttons">
-
       <a href="#projects" class="btn btn-dark">
         EXPLORE PROJECTS ↓
       </a>
@@ -845,13 +863,11 @@ footer {
       <a href="introduction.html" class="btn btn-outline">
         ABOUT ME ↗
       </a>
-
     </div>
 
   </div>
 
 </section>
-
 
 <!-- STATS -->
 
@@ -878,8 +894,7 @@ footer {
 
 </section>
 
-
-<!-- PROJECT INTRODUCTION -->
+<!-- INTRODUCTION -->
 
 <section class="section container">
 
@@ -887,9 +902,7 @@ footer {
 
     <div class="intro-text reveal">
 
-      <div class="label">
-        01 / THE THINKING
-      </div>
+      <div class="label">01 / THE THINKING</div>
 
       <h2 class="section-title">
         Every project begins with a
@@ -916,7 +929,6 @@ footer {
 
     </div>
 
-
     <div class="intro-box reveal">
 
       <h3>What you'll find here.</h3>
@@ -940,7 +952,6 @@ footer {
 
 </section>
 
-
 <!-- PROJECTS -->
 
 <section class="section projects-section" id="projects">
@@ -958,27 +969,50 @@ footer {
       </h2>
 
       <p>
-        Six ideas. Different challenges. One goal: better understanding.
+        Six ideas. Different challenges. One goal:
+        better understanding.
       </p>
 
     </div>
 
+    <!-- CATEGORY FILTERS -->
 
-    <div class="project-grid">
+    <div class="filter-area reveal" aria-label="Filter projects">
 
+      <button class="filter-btn active" data-filter="all" aria-pressed="true">
+        All projects <span class="filter-count">06</span>
+      </button>
 
-      <!-- STOCKWISE -->
+      <button class="filter-btn" data-filter="finance" aria-pressed="false">
+        Finance
+      </button>
 
-      <article class="project-card reveal">
+      <button class="filter-btn" data-filter="business" aria-pressed="false">
+        Business
+      </button>
+
+      <button class="filter-btn" data-filter="marketing" aria-pressed="false">
+        Marketing
+      </button>
+
+      <button class="filter-btn" data-filter="operations" aria-pressed="false">
+        Operations
+      </button>
+
+    </div>
+
+    <div class="project-grid" id="projectGrid">
+
+      <!-- PROJECT 01 -->
+
+      <article class="project-card reveal" data-category="business">
 
         <div class="project-top">
           <span class="number">PROJECT / 01</span>
           <span class="arrow">↗</span>
         </div>
 
-        <div class="category">
-          INVENTORY MANAGEMENT
-        </div>
+        <div class="category">INVENTORY MANAGEMENT</div>
 
         <h3>Stockwise</h3>
 
@@ -987,9 +1021,8 @@ footer {
           stock visibility, demand forecasting and smarter
           purchasing decisions.
 
-          It explores how businesses can monitor available
-          inventory, identify low-stock products and plan
-          replenishment more effectively.
+          Explore how businesses can monitor inventory,
+          identify low-stock products and plan replenishment.
         </p>
 
         <div class="features">
@@ -1004,19 +1037,16 @@ footer {
 
       </article>
 
+      <!-- PROJECT 02 -->
 
-      <!-- LEADLOOP -->
-
-      <article class="project-card reveal">
+      <article class="project-card reveal" data-category="business">
 
         <div class="project-top">
           <span class="number">PROJECT / 02</span>
           <span class="arrow">↗</span>
         </div>
 
-        <div class="category">
-          CUSTOMER & SALES MANAGEMENT
-        </div>
+        <div class="category">CUSTOMER & SALES MANAGEMENT</div>
 
         <h3>Leadloop</h3>
 
@@ -1025,7 +1055,7 @@ footer {
           businesses organise enquiries and manage customer
           relationships.
 
-          It explores lead tracking, follow-up planning,
+          Explore lead tracking, follow-up planning,
           sales pipeline visibility and conversion performance.
         </p>
 
@@ -1041,29 +1071,26 @@ footer {
 
       </article>
 
+      <!-- PROJECT 03 -->
 
-      <!-- MARGINMAP -->
-
-      <article class="project-card reveal">
+      <article class="project-card reveal" data-category="finance">
 
         <div class="project-top">
           <span class="number">PROJECT / 03</span>
           <span class="arrow">↗</span>
         </div>
 
-        <div class="category">
-          BUSINESS FINANCIAL PLANNING
-        </div>
+        <div class="category">BUSINESS FINANCIAL PLANNING</div>
 
         <h3>MarginMap</h3>
 
         <p>
-          A pricing and profitability analysis tool that
-          explores the relationship between selling price,
-          variable costs, fixed costs and business profit.
+          A pricing and profitability analysis tool exploring
+          the relationship between selling price, variable costs,
+          fixed costs and business profit.
 
-          It helps illustrate how pricing and cost changes
-          influence business performance.
+          Understand how pricing and cost changes influence
+          business performance.
         </p>
 
         <div class="features">
@@ -1078,28 +1105,25 @@ footer {
 
       </article>
 
+      <!-- PROJECT 04 -->
 
-      <!-- CAMPAIGN SIGNAL -->
-
-      <article class="project-card reveal">
+      <article class="project-card reveal" data-category="marketing">
 
         <div class="project-top">
           <span class="number">PROJECT / 04</span>
           <span class="arrow">↗</span>
         </div>
 
-        <div class="category">
-          DIGITAL MARKETING ANALYTICS
-        </div>
+        <div class="category">DIGITAL MARKETING ANALYTICS</div>
 
         <h3>Campaign Signal</h3>
 
         <p>
-          A digital marketing analysis concept that examines
+          A digital marketing analysis concept examining
           campaign expenditure, leads, customer acquisition
           and advertising outcomes.
 
-          It explores how businesses can compare marketing
+          Explore how businesses can compare marketing
           channels and evaluate campaign efficiency.
         </p>
 
@@ -1115,28 +1139,25 @@ footer {
 
       </article>
 
+      <!-- PROJECT 05 -->
 
-      <!-- OPSMINUTE -->
-
-      <article class="project-card reveal">
+      <article class="project-card reveal" data-category="operations">
 
         <div class="project-top">
           <span class="number">PROJECT / 05</span>
           <span class="arrow">↗</span>
         </div>
 
-        <div class="category">
-          OPERATIONS MANAGEMENT
-        </div>
+        <div class="category">OPERATIONS MANAGEMENT</div>
 
         <h3>Opsminute</h3>
 
         <p>
-          A daily operations coordination concept that
-          focuses on task organisation, progress tracking
-          and team handovers.
+          A daily operations coordination concept focusing
+          on task organisation, progress tracking and team
+          handovers.
 
-          It explores how structured workflows can make
+          Explore how structured workflows can make
           everyday business operations easier to manage.
         </p>
 
@@ -1152,29 +1173,26 @@ footer {
 
       </article>
 
+      <!-- PROJECT 06 -->
 
-      <!-- BREAK EVEN -->
-
-      <article class="project-card reveal">
+      <article class="project-card reveal" data-category="finance">
 
         <div class="project-top">
           <span class="number">PROJECT / 06</span>
           <span class="arrow">↗</span>
         </div>
 
-        <div class="category">
-          FINANCIAL CALCULATION
-        </div>
+        <div class="category">FINANCIAL CALCULATION</div>
 
         <h3>Break-even Calculator</h3>
 
         <p>
           An interactive business calculation tool that
-          estimates the sales quantity and revenue needed
-          to cover total business costs.
+          estimates the sales quantity required to cover
+          fixed and variable costs.
 
-          It also helps explore contribution per unit
-          and estimated profit or loss at different sales levels.
+          Understand contribution, break-even revenue
+          and estimated business profit.
         </p>
 
         <div class="features">
@@ -1184,102 +1202,78 @@ footer {
         </div>
 
         <a href="projects/break-even.html" class="project-link">
-          EXPLORE TOOL ↗
+          EXPLORE PROJECT ↗
         </a>
 
       </article>
 
+    </div>
 
+    <div class="empty-message" id="emptyMessage">
+      No projects found in this category.
     </div>
 
   </div>
 
 </section>
 
-
-<!-- WORK PROCESS -->
+<!-- PROCESS -->
 
 <section class="section container">
 
-  <div class="label reveal">
-    03 / MY PROCESS
-  </div>
+  <div class="label reveal">03 / HOW I APPROACH PROJECTS</div>
 
   <h2 class="section-title reveal">
-    From a simple idea to a
+    From an idea to a
     <span>structured solution.</span>
   </h2>
 
-  <p class="section-description reveal">
-
-    My approach is to understand the problem first,
-    explore the available information and then build
-    something that communicates the solution clearly.
-
+  <p class="intro-text reveal" style="max-width:650px">
+    Every project follows a learning process that helps
+    turn a broad question into a clearer and more practical concept.
   </p>
-
 
   <div class="process-grid">
 
     <div class="process-card reveal">
-
-      <span>STEP 01</span>
-
-      <h3>Identify</h3>
-
+      <span>01 / IDENTIFY</span>
+      <h3>Find the problem.</h3>
       <p>
         Understand the business challenge and identify
-        the main question that needs to be answered.
+        the question that needs to be explored.
       </p>
-
     </div>
 
-
     <div class="process-card reveal">
-
-      <span>STEP 02</span>
-
-      <h3>Research</h3>
-
+      <span>02 / RESEARCH</span>
+      <h3>Understand the context.</h3>
       <p>
-        Explore the concepts, information and factors
-        connected with the problem.
+        Explore relevant concepts, information and
+        methods before developing an approach.
       </p>
-
     </div>
 
-
     <div class="process-card reveal">
-
-      <span>STEP 03</span>
-
-      <h3>Analyse</h3>
-
+      <span>03 / ANALYSE</span>
+      <h3>Connect the information.</h3>
       <p>
         Organise information, study relationships
-        and identify useful insights.
+        and identify useful patterns.
       </p>
-
     </div>
 
-
     <div class="process-card reveal">
-
-      <span>STEP 04</span>
-
-      <h3>Build</h3>
-
+      <span>04 / BUILD</span>
+      <h3>Create and improve.</h3>
       <p>
-        Turn the learning into a project, tool
-        or structured presentation.
+        Turn the idea into a project concept,
+        test its logic and improve its presentation.
       </p>
-
     </div>
 
   </div>
 
 </section>
-
 
 <!-- NOTE -->
 
@@ -1287,48 +1281,50 @@ footer {
 
   <div class="note reveal">
 
+    <div class="label" style="color:var(--lime)">
+      A NOTE ABOUT THIS COLLECTION
+    </div>
+
     <h2>Not just projects. A learning process.</h2>
 
     <p>
-      Every project in this collection represents an
-      opportunity to explore a new idea, understand
-      a business challenge and apply analytical thinking.
+      Ronak Studio is a growing collection of project concepts
+      created to explore practical business and financial ideas.
 
-      The aim is not simply to create something that looks
-      good, but to understand the problem behind it and
-      communicate the solution in a meaningful way.
+      Some projects include interactive demonstrations and
+      sample information. Their purpose is to explain concepts,
+      demonstrate analytical thinking and support continuous learning.
 
-      This collection will continue to grow as I learn,
-      experiment and discover new possibilities.
+      The sample figures and scenarios are illustrative and
+      should not be interpreted as verified business results.
     </p>
 
   </div>
 
 </section>
 
-
 <!-- CTA -->
 
 <section class="cta">
 
   <h2>
-    Explore. Understand. Create.
+    Curious about what comes
+    <span>next?</span>
   </h2>
 
   <p>
-    Want to know more about the person behind these projects?
-    Discover my interests, approach and the ideas that inspire
-    my work.
+    Every new question creates an opportunity to learn,
+    experiment and build something meaningful.
+    Thanks for exploring my work.
   </p>
 
-  <a href="introduction.html">
-    BACK TO MY INTRODUCTION ↗
+  <a href="introduction.html#contact">
+    LET'S CONNECT ↗
   </a>
 
 </section>
 
 </main>
-
 
 <!-- FOOTER -->
 
@@ -1337,85 +1333,116 @@ footer {
   <div class="footer-top">
 
     <div>
-
-      <div class="footer-logo">
-        RONAK / STUDIO
-      </div>
+      <div class="footer-logo">RONAK / STUDIO</div>
 
       <div class="footer-tagline">
-        MAKE THE COMPLICATED WORK BETTER.
+        THINK. ANALYSE. CREATE.
       </div>
-
     </div>
 
     <div class="footer-links">
-
       <a href="introduction.html">Home</a>
       <a href="introduction.html#about">About</a>
-      <a href="#projects">Projects</a>
+      <a href="lab.html">Projects</a>
       <a href="introduction.html#contact">Contact</a>
-
     </div>
 
   </div>
 
   <div class="footer-bottom">
-
     <span>© 2026 RONAK STUDIO</span>
-
-    <span>BUILT WITH CURIOSITY & CREATIVITY.</span>
-
+    <span>BUILT WITH CURIOSITY & CREATIVITY</span>
   </div>
 
 </footer>
 
-
 <script>
 
-/* NAVBAR */
+/* NAVBAR SCROLL EFFECT */
 
 const navbar = document.getElementById("navbar");
 
 window.addEventListener("scroll", () => {
-
   navbar.classList.toggle("scrolled", window.scrollY > 30);
-
 });
-
 
 /* SCROLL REVEAL */
 
-const observer = new IntersectionObserver((entries) => {
+const revealElements = document.querySelectorAll(".reveal");
 
-  entries.forEach(entry => {
+if ("IntersectionObserver" in window) {
 
-    if(entry.isIntersecting) {
+  const observer = new IntersectionObserver((entries) => {
 
-      entry.target.classList.add("active");
+    entries.forEach(entry => {
 
-      observer.unobserve(entry.target);
+      if (entry.isIntersecting) {
+        entry.target.classList.add("active");
+        observer.unobserve(entry.target);
+      }
 
-    }
+    });
+
+  }, {
+    threshold:0.12
+  });
+
+  revealElements.forEach(element => observer.observe(element));
+
+} else {
+
+  revealElements.forEach(element => {
+    element.classList.add("active");
+  });
+
+}
+
+/* PROJECT FILTERS */
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(".project-card");
+const emptyMessage = document.getElementById("emptyMessage");
+
+filterButtons.forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const filter = button.dataset.filter;
+    let visibleCount = 0;
+
+    filterButtons.forEach(item => {
+      item.classList.remove("active");
+      item.setAttribute("aria-pressed","false");
+    });
+
+    button.classList.add("active");
+    button.setAttribute("aria-pressed","true");
+
+    projectCards.forEach(card => {
+
+      const category = card.dataset.category;
+
+      const shouldShow =
+        filter === "all" || category === filter;
+
+      card.classList.toggle("hidden", !shouldShow);
+
+      if (shouldShow) {
+        visibleCount++;
+      }
+
+    });
+
+    emptyMessage.style.display =
+      visibleCount === 0 ? "block" : "none";
 
   });
 
-}, {
-  threshold:0.12
 });
 
+/* INTERACTIVE CARD SPOTLIGHT */
 
-document.querySelectorAll(".reveal").forEach((element,index) => {
-
-  element.style.transitionDelay = (index % 2) * 100 + "ms";
-
-  observer.observe(element);
-
-});
-
-
-/* MOUSE SPOTLIGHT */
-
-document.querySelectorAll(".project-card").forEach(card => {
+projectCards.forEach(card => {
 
   card.addEventListener("mousemove", event => {
 
@@ -1424,15 +1451,8 @@ document.querySelectorAll(".project-card").forEach(card => {
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
 
-    card.style.setProperty("--mouse-x",x+"px");
-    card.style.setProperty("--mouse-y",y+"px");
-
-  });
-
-  card.addEventListener("mouseleave", () => {
-
-    card.style.setProperty("--mouse-x","50%");
-    card.style.setProperty("--mouse-y","50%");
+    card.style.setProperty("--mouse-x", x + "px");
+    card.style.setProperty("--mouse-y", y + "px");
 
   });
 
