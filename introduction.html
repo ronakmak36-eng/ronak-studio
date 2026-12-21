@@ -10,8 +10,19 @@
 .page-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;padding:30px 0 120px}.portrait{width:100%;max-height:580px;object-fit:cover;object-position:center 25%;background:#e6e4dc}.story-copy p{line-height:1.8;color:#55594f}.story-copy h2{font:700 34px Manrope;letter-spacing:-.05em}.mini-label{font:10px 'DM Mono';letter-spacing:.12em;color:#777b70}
 .lab-list{background:#151812;color:#f2f3eb;padding:85px 0}.lab-item{display:grid;grid-template-columns:100px 1fr 1fr;gap:30px;padding:34px 0;border-top:1px solid #ffffff2b}.lab-num{font:11px 'DM Mono';color:#c9f36b}.lab-item h2{font:700 30px Manrope;margin:0 0 12px}.lab-item p{font-size:14px;line-height:1.7;color:#b6b9ad;margin:0}.lab-item .status{font:9px 'DM Mono';letter-spacing:.1em;color:#c9f36b;display:block;margin-bottom:12px}.lab-note{color:#b6b9ad;line-height:1.7;max-width:700px;margin-bottom:55px}
 .page-contact{padding:85px 0}.page-contact h2{font:700 clamp(38px,5vw,62px)/1.05 Manrope;letter-spacing:-.06em}.page-contact a{border-bottom:1px solid;padding-bottom:5px}
-@media(max-width:700px){.page-grid{grid-template-columns:1fr;gap:30px;padding-bottom:75px}.portrait{max-height:470px}.lab-item{grid-template-columns:42px 1fr;gap:15px}.lab-item>div:last-child{grid-column:2}.page-hero{padding-top:70px}}
-</style></head><body><div class="progress" id="progress"></div>
+@media(max-width:700px){.page-grid{grid-template-columns:1fr;gap:30px;padding-bottom:75px}.lab-item{grid-template-columns:42px 1fr;gap:15px}.lab-item>div:last-child{grid-column:2}.page-hero{padding-top:70px}}
+</style>.portrait {
+  width: 100%;
+  max-width: 360px;
+  height: 430px;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  margin: 0 auto;
+  border-radius: 8px;
+  border: 1px solid #deded2;
+  box-shadow: 0 18px 45px rgba(0,0,0,.10);
+}</head><body><div class="progress" id="progress"></div>
 <header class="nav wrap"><a class="brand" href="index.html"><span class="brand-mark">R.</span><span>RONAK<span class="brand-dot">/</span>STUDIO</span></a>
 <nav id="navLinks"><a href="introduction.html">Introduction</a><a href="index.html#work">Selected work</a><a href="lab.html">Lab</a><a href="index.html#approach">Approach</a><a class="nav-cta" href="mailto:ronak.mak.36@gmail.com">Let's talk <span>↗</span></a></nav><button class="menu" id="menu" aria-label="Toggle menu">☰</button></header>
 <main><section class="page-hero wrap"><div class="section-kicker">01 / INTRODUCTION</div><h1>Hi, I’m Ronak.<br><em>I look for the signal.</em></h1><p class="page-lead">I’m interested in the point where business questions, data and useful digital tools meet — turning complexity into a clearer next step.</p></section>
