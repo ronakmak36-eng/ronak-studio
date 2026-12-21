@@ -6,12 +6,19 @@
 
 <title>Break-even Calculator | Ronak Studio</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root {
   --dark:#20231f;
   --cream:#f5f4ed;
   --lime:#c5ed65;
+  --green:#829d3b;
   --muted:#77796f;
+  --line:#deded3;
+  --panel:#eaeae0;
 }
 
 * {
@@ -20,29 +27,40 @@
   box-sizing:border-box;
 }
 
+html {
+  scroll-behavior:smooth;
+}
+
 body {
   background:var(--cream);
   color:var(--dark);
-  font-family:Arial,sans-serif;
+  font-family:'DM Sans',sans-serif;
 }
 
 nav {
-  padding:24px 8%;
+  padding:22px 8%;
   display:flex;
   justify-content:space-between;
-  border-bottom:1px solid #ddd;
+  align-items:center;
+  border-bottom:1px solid var(--line);
 }
 
 .logo {
   font-weight:800;
   letter-spacing:2px;
+  font-size:15px;
 }
 
 nav a {
   color:var(--dark);
   text-decoration:none;
-  margin-left:20px;
+  margin-left:25px;
   font-size:13px;
+  font-weight:600;
+}
+
+nav a:hover {
+  color:var(--green);
 }
 
 .container {
@@ -52,56 +70,103 @@ nav a {
 }
 
 .label {
-  color:#829d3b;
+  color:var(--green);
   letter-spacing:3px;
   font-size:11px;
-  font-weight:bold;
-  margin-bottom:25px;
+  font-weight:800;
+  margin-bottom:22px;
 }
 
 h1 {
-  font-size:clamp(45px,7vw,75px);
-  letter-spacing:-3px;
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(42px,7vw,76px);
+  letter-spacing:-4px;
   line-height:1.05;
-  margin-bottom:20px;
+  margin-bottom:22px;
 }
 
 h1 span {
-  color:#829d3b;
+  color:var(--green);
 }
 
 .subtitle {
   color:var(--muted);
-  line-height:1.8;
-  max-width:600px;
-  margin-bottom:45px;
+  line-height:1.9;
+  max-width:650px;
+  font-size:15px;
+  margin-bottom:35px;
 }
+
+.project-meta {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:60px;
+}
+
+.meta {
+  padding:10px 15px;
+  border:1px solid var(--line);
+  font-size:11px;
+  letter-spacing:1px;
+  font-weight:700;
+}
+
+.section {
+  margin-top:85px;
+}
+
+.section-label {
+  color:var(--green);
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:800;
+  margin-bottom:15px;
+}
+
+.section h2 {
+  font-family:'Manrope',sans-serif;
+  font-size:32px;
+  letter-spacing:-1px;
+  margin-bottom:18px;
+}
+
+.section-intro {
+  color:var(--muted);
+  line-height:1.9;
+  max-width:680px;
+  font-size:14px;
+  margin-bottom:30px;
+}
+
+/* CALCULATOR */
 
 .calculator {
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:25px;
+  gap:22px;
 }
 
 .panel {
-  background:#eaeae0;
+  background:var(--panel);
   padding:32px;
-  border:1px solid #ddd;
+  border:1px solid var(--line);
 }
 
-h2 {
-  font-size:22px;
-  margin-bottom:25px;
+.panel h2 {
+  font-size:21px;
+  margin-bottom:28px;
+  letter-spacing:-.5px;
 }
 
 .field {
-  margin-bottom:22px;
+  margin-bottom:21px;
 }
 
 label {
   display:block;
   font-size:12px;
-  font-weight:bold;
+  font-weight:700;
   margin-bottom:9px;
 }
 
@@ -110,27 +175,34 @@ input {
   padding:15px;
   background:#f8f8f1;
   border:1px solid #ccc;
-  font-size:16px;
+  font-family:inherit;
+  font-size:15px;
+  color:var(--dark);
   outline:none;
+  border-radius:0;
 }
 
 input:focus {
-  border-color:#829d3b;
+  border-color:var(--green);
 }
 
 button {
   width:100%;
-  padding:16px;
+  padding:17px;
   background:var(--dark);
   color:white;
   border:none;
-  font-weight:bold;
+  font-weight:800;
+  font-family:inherit;
+  letter-spacing:1px;
   cursor:pointer;
   margin-top:8px;
+  transition:.3s;
 }
 
 button:hover {
-  background:#829d3b;
+  background:var(--green);
+  transform:translateY(-2px);
 }
 
 .results {
@@ -141,59 +213,259 @@ button:hover {
 
 .results h2 {
   color:var(--lime);
+  font-size:21px;
+  margin-bottom:15px;
 }
 
 .result-item {
-  padding:20px 0;
+  padding:19px 0;
   border-bottom:1px solid #44483e;
 }
 
 .result-item small {
-  color:#c0c2b8;
+  color:#bfc1b7;
   display:block;
   margin-bottom:9px;
+  font-size:11px;
+  letter-spacing:1px;
 }
 
 .result-item strong {
-  font-size:27px;
+  font-size:26px;
+  font-family:'Manrope',sans-serif;
 }
 
 .status {
-  margin-top:25px;
+  margin-top:24px;
   padding:17px;
   background:#343a2d;
   color:var(--lime);
-  line-height:1.6;
+  line-height:1.7;
   font-size:13px;
 }
 
 .note {
   color:var(--muted);
-  font-size:12px;
-  line-height:1.7;
+  font-size:11px;
+  line-height:1.8;
+  margin-top:23px;
+}
+
+/* FORMULA */
+
+.formula-box {
+  background:var(--dark);
+  color:white;
+  padding:35px;
   margin-top:25px;
 }
+
+.formula-box small {
+  color:var(--lime);
+  letter-spacing:2px;
+  font-size:10px;
+  font-weight:800;
+}
+
+.formula {
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(20px,4vw,30px);
+  font-weight:800;
+  margin-top:18px;
+  line-height:1.5;
+}
+
+.formula-box p {
+  color:#c4c6bb;
+  font-size:12px;
+  line-height:1.8;
+  margin-top:15px;
+}
+
+/* CARDS */
+
+.grid-3 {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.info-card {
+  padding:25px;
+  background:#eaeae0;
+  border:1px solid var(--line);
+  transition:.3s;
+}
+
+.info-card:hover {
+  transform:translateY(-5px);
+  border-color:var(--green);
+}
+
+.card-number {
+  font-size:11px;
+  color:var(--green);
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:24px;
+}
+
+.info-card h3 {
+  font-size:17px;
+  margin-bottom:12px;
+}
+
+.info-card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* EXAMPLE */
+
+.example {
+  background:#eaeae0;
+  padding:32px;
+  border-left:4px solid var(--green);
+}
+
+.example h3 {
+  font-size:19px;
+  margin-bottom:14px;
+}
+
+.example p {
+  color:var(--muted);
+  line-height:1.9;
+  font-size:13px;
+}
+
+.example strong {
+  color:var(--dark);
+}
+
+.example-result {
+  margin-top:20px;
+  padding-top:20px;
+  border-top:1px solid #d5d5c9;
+  font-weight:700;
+  font-size:14px;
+  line-height:1.8;
+}
+
+/* INSIGHTS */
+
+.insight-list {
+  display:grid;
+  gap:14px;
+}
+
+.insight {
+  display:flex;
+  gap:20px;
+  padding:23px;
+  background:#eaeae0;
+  border:1px solid var(--line);
+}
+
+.insight span {
+  color:var(--green);
+  font-size:19px;
+  font-weight:800;
+}
+
+.insight p {
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.insight strong {
+  color:var(--dark);
+}
+
+/* FOOTER */
 
 footer {
   background:var(--dark);
   color:white;
+  padding:35px 8%;
   text-align:center;
-  padding:30px;
-  font-size:11px;
+  font-size:10px;
   letter-spacing:2px;
+  line-height:2;
 }
 
-@media(max-width:700px) {
-  .calculator {
-    grid-template-columns:1fr;
+.back {
+  display:inline-block;
+  margin-top:45px;
+  color:var(--dark);
+  text-decoration:none;
+  font-size:12px;
+  font-weight:800;
+  border-bottom:1px solid var(--green);
+  padding-bottom:6px;
+}
+
+@media(max-width:750px) {
+  nav {
+    padding:20px;
+  }
+
+  nav a {
+    margin-left:12px;
+    font-size:11px;
   }
 
   .container {
     padding:50px 20px;
   }
 
+  h1 {
+    letter-spacing:-2px;
+  }
+
+  .calculator {
+    grid-template-columns:1fr;
+  }
+
+  .grid-3 {
+    grid-template-columns:1fr;
+  }
+
   .panel,.results {
     padding:24px;
+  }
+
+  .section {
+    margin-top:65px;
+  }
+
+  .section h2 {
+    font-size:27px;
+  }
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+
+  .reveal {
+    opacity:1;
+    transform:none;
   }
 }
 </style>
@@ -204,93 +476,369 @@ footer {
 <nav>
   <div class="logo">RONAK / STUDIO</div>
   <div>
-    <a href="../index.html">Home</a>
+    <a href="../introduction.html">Home</a>
     <a href="../lab.html">The Lab</a>
   </div>
 </nav>
 
 <main class="container">
 
-  <div class="label">BUSINESS ANALYTICS / TOOL 001</div>
+  <div class="label">BUSINESS ANALYTICS / FINANCIAL TOOL 001</div>
 
   <h1>BREAK-EVEN <span>CALCULATOR.</span></h1>
 
   <p class="subtitle">
-    Understand how many units your business needs to sell
-    before it starts generating profit. Enter your numbers
-    and get an instant financial overview.
+    Every business has a point where total revenue equals total costs.
+    This tool helps businesses identify that point, understand their
+    cost structure and estimate how much they need to sell before
+    generating a profit.
   </p>
 
-  <section class="calculator">
+  <div class="project-meta">
+    <div class="meta">FINANCIAL ANALYSIS</div>
+    <div class="meta">BUSINESS PLANNING</div>
+    <div class="meta">INTERACTIVE TOOL</div>
+  </div>
 
-    <div class="panel">
-      <h2>Enter your business data</h2>
+  <!-- CALCULATOR -->
 
-      <div class="field">
-        <label for="price">Selling price per unit (₹)</label>
-        <input type="number" id="price" value="500" min="0" step="any">
+  <section class="reveal">
+
+    <div class="section-label">01 / INTERACTIVE ANALYSIS</div>
+
+    <div class="calculator">
+
+      <div class="panel">
+
+        <h2>Enter your business data</h2>
+
+        <div class="field">
+          <label for="price">Selling price per unit (₹)</label>
+          <input type="number" id="price" value="500" min="0" step="any">
+        </div>
+
+        <div class="field">
+          <label for="variable">Variable cost per unit (₹)</label>
+          <input type="number" id="variable" value="200" min="0" step="any">
+        </div>
+
+        <div class="field">
+          <label for="fixed">Monthly fixed costs (₹)</label>
+          <input type="number" id="fixed" value="30000" min="0" step="any">
+        </div>
+
+        <div class="field">
+          <label for="units">Expected monthly sales (units)</label>
+          <input type="number" id="units" value="150" min="0" step="any">
+        </div>
+
+        <button onclick="calculate()">CALCULATE RESULTS ↗</button>
+
+        <p class="note">
+          Fixed costs include rent, salaries and regular expenses.
+          Variable costs change according to the number of units
+          produced or sold.
+        </p>
+
       </div>
 
-      <div class="field">
-        <label for="variable">Variable cost per unit (₹)</label>
-        <input type="number" id="variable" value="200" min="0" step="any">
+      <div class="results">
+
+        <h2>Your financial overview</h2>
+
+        <div class="result-item">
+          <small>BREAK-EVEN QUANTITY</small>
+          <strong id="beUnits">100 units</strong>
+        </div>
+
+        <div class="result-item">
+          <small>BREAK-EVEN REVENUE</small>
+          <strong id="beRevenue">₹50,000</strong>
+        </div>
+
+        <div class="result-item">
+          <small>CONTRIBUTION PER UNIT</small>
+          <strong id="contribution">₹300</strong>
+        </div>
+
+        <div class="result-item">
+          <small>CONTRIBUTION MARGIN</small>
+          <strong id="margin">60%</strong>
+        </div>
+
+        <div class="result-item">
+          <small>ESTIMATED MONTHLY PROFIT / LOSS</small>
+          <strong id="profit">₹15,000</strong>
+        </div>
+
+        <div class="status" id="status">
+          ✓ Your business is expected to generate a profit.
+        </div>
+
       </div>
 
-      <div class="field">
-        <label for="fixed">Monthly fixed costs (₹)</label>
-        <input type="number" id="fixed" value="30000" min="0" step="any">
-      </div>
-
-      <div class="field">
-        <label for="units">Expected monthly sales (units)</label>
-        <input type="number" id="units" value="150" min="0" step="any">
-      </div>
-
-      <button onclick="calculate()">CALCULATE RESULTS ↗</button>
-
-      <p class="note">
-        Fixed costs include rent, salaries and other regular
-        expenses. Variable costs change with production or sales.
-      </p>
-    </div>
-
-    <div class="results">
-      <h2>Your financial overview</h2>
-
-      <div class="result-item">
-        <small>Break-even quantity</small>
-        <strong id="beUnits">100 units</strong>
-      </div>
-
-      <div class="result-item">
-        <small>Break-even revenue</small>
-        <strong id="beRevenue">₹50,000</strong>
-      </div>
-
-      <div class="result-item">
-        <small>Contribution per unit</small>
-        <strong id="contribution">₹300</strong>
-      </div>
-
-      <div class="result-item">
-        <small>Estimated monthly profit / loss</small>
-        <strong id="profit">₹15,000</strong>
-      </div>
-
-      <div class="status" id="status">
-        Your business is expected to generate a profit.
-      </div>
     </div>
 
   </section>
 
+  <!-- PROJECT OVERVIEW -->
+
+  <section class="section reveal">
+
+    <div class="section-label">02 / PROJECT OVERVIEW</div>
+
+    <h2>Understanding the numbers behind a business.</h2>
+
+    <p class="section-intro">
+      Small businesses often make decisions about pricing, production
+      and expansion without fully understanding their cost structure.
+      The break-even calculator provides a simple way to evaluate
+      these decisions using basic financial inputs.
+    </p>
+
+    <div class="grid-3">
+
+      <div class="info-card">
+        <div class="card-number">01 / COSTS</div>
+        <h3>Understand expenses</h3>
+        <p>
+          Identify fixed and variable expenses to understand
+          how much it costs to operate the business.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="card-number">02 / SALES</div>
+        <h3>Set sales targets</h3>
+        <p>
+          Calculate the number of units that need to be sold
+          to cover all operating costs.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="card-number">03 / PROFIT</div>
+        <h3>Evaluate profitability</h3>
+        <p>
+          Estimate potential profit or loss based on expected
+          monthly sales and contribution per unit.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FORMULA -->
+
+  <section class="section reveal">
+
+    <div class="section-label">03 / FINANCIAL CONCEPT</div>
+
+    <h2>How is break-even calculated?</h2>
+
+    <p class="section-intro">
+      The break-even point is reached when total revenue equals
+      total costs. At this point, the business makes neither
+      a profit nor a loss.
+    </p>
+
+    <div class="formula-box">
+
+      <small>BREAK-EVEN FORMULA</small>
+
+      <div class="formula">
+        Fixed Costs ÷ Contribution Per Unit
+      </div>
+
+      <p>
+        Contribution per unit = Selling Price − Variable Cost
+      </p>
+
+      <p>
+        Break-even revenue = Break-even quantity × Selling price
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- EXAMPLE -->
+
+  <section class="section reveal">
+
+    <div class="section-label">04 / PRACTICAL EXAMPLE</div>
+
+    <h2>A small business scenario.</h2>
+
+    <p class="section-intro">
+      Imagine a small business selling handmade products.
+      Here's how the break-even calculation works.
+    </p>
+
+    <div class="example">
+
+      <h3>Business assumptions</h3>
+
+      <p>
+        Selling price per product: <strong>₹500</strong><br>
+        Variable cost per product: <strong>₹200</strong><br>
+        Monthly fixed costs: <strong>₹30,000</strong><br>
+        Expected monthly sales: <strong>150 units</strong>
+      </p>
+
+      <div class="example-result">
+
+        Contribution per unit = ₹500 − ₹200 = ₹300<br>
+
+        Break-even quantity = ₹30,000 ÷ ₹300 = 100 units<br>
+
+        Break-even revenue = 100 × ₹500 = ₹50,000<br>
+
+        Expected monthly profit = (150 × ₹300) − ₹30,000
+        = ₹15,000
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- INSIGHTS -->
+
+  <section class="section reveal">
+
+    <div class="section-label">05 / BUSINESS INSIGHTS</div>
+
+    <h2>What can the numbers tell us?</h2>
+
+    <p class="section-intro">
+      Break-even analysis can help business owners understand
+      the relationship between costs, sales volume and profitability.
+    </p>
+
+    <div class="insight-list">
+
+      <div class="insight">
+        <span>01</span>
+        <p>
+          <strong>Pricing matters.</strong>
+          A higher selling price can increase contribution per unit,
+          provided variable costs remain unchanged.
+        </p>
+      </div>
+
+      <div class="insight">
+        <span>02</span>
+        <p>
+          <strong>Cost control reduces risk.</strong>
+          Reducing fixed or variable expenses can lower the
+          number of units needed to break even.
+        </p>
+      </div>
+
+      <div class="insight">
+        <span>03</span>
+        <p>
+          <strong>Sales targets become measurable.</strong>
+          Business owners can compare expected sales with
+          the break-even quantity to assess their position.
+        </p>
+      </div>
+
+      <div class="insight">
+        <span>04</span>
+        <p>
+          <strong>Planning becomes more informed.</strong>
+          Break-even analysis can support decisions about
+          pricing, production and business expansion.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- BENEFITS -->
+
+  <section class="section reveal">
+
+    <div class="section-label">06 / BUSINESS VALUE</div>
+
+    <h2>Why this tool is useful.</h2>
+
+    <div class="grid-3">
+
+      <div class="info-card">
+        <div class="card-number">01</div>
+        <h3>Financial clarity</h3>
+        <p>
+          Helps businesses understand the minimum sales
+          required to cover operating expenses.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="card-number">02</div>
+        <h3>Better decisions</h3>
+        <p>
+          Makes it easier to evaluate pricing and
+          cost-related business decisions.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="card-number">03</div>
+        <h3>Risk awareness</h3>
+        <p>
+          Highlights the gap between expected sales
+          and the break-even sales target.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- LIMITATIONS -->
+
+  <section class="section reveal">
+
+    <div class="section-label">07 / ASSUMPTIONS & LIMITATIONS</div>
+
+    <h2>Understanding the limitations.</h2>
+
+    <p class="section-intro">
+      This calculator uses a simplified break-even model.
+      It assumes that selling price and variable cost per unit
+      remain constant during the period being analysed.
+    </p>
+
+    <div class="example">
+
+      <p>
+        • It assumes all produced units are sold.<br>
+        • It does not account for taxes, interest or depreciation separately.<br>
+        • It assumes fixed costs remain unchanged.<br>
+        • It does not account for changing market demand or discounts.<br>
+        • Actual business results may differ from estimates.
+      </p>
+
+    </div>
+
+  </section>
+
+  <a href="../lab.html" class="back">← BACK TO THE LAB</a>
+
 </main>
 
 <footer>
-  RONAK / STUDIO — MAKE THE COMPLICATED WORK BETTER.
+  RONAK / STUDIO<br>
+  MAKE THE COMPLICATED WORK BETTER.
 </footer>
 
 <script>
+
 function calculate() {
 
   const price = Number(document.getElementById("price").value);
@@ -300,10 +848,15 @@ function calculate() {
 
   const ids = ["price","variable","fixed","units"];
 
-  if (ids.some(id => {
+  const invalid = ids.some(id => {
     const value = document.getElementById(id).value;
-    return value === "" || !Number.isFinite(Number(value)) || Number(value) < 0;
-  })) {
+
+    return value === "" ||
+      !Number.isFinite(Number(value)) ||
+      Number(value) < 0;
+  });
+
+  if (invalid) {
     alert("Please enter valid non-negative numbers.");
     return;
   }
@@ -317,9 +870,10 @@ function calculate() {
   const breakEven = fixed / contribution;
   const revenue = breakEven * price;
   const profit = (contribution * units) - fixed;
+  const margin = (contribution / price) * 100;
 
   const money = n => "₹" + n.toLocaleString("en-IN", {
-    maximumFractionDigits: 2
+    maximumFractionDigits:2
   });
 
   document.getElementById("beUnits").textContent =
@@ -331,21 +885,57 @@ function calculate() {
   document.getElementById("contribution").textContent =
     money(contribution);
 
+  document.getElementById("margin").textContent =
+    margin.toFixed(1) + "%";
+
   document.getElementById("profit").textContent =
     (profit < 0 ? "-" : "") + money(Math.abs(profit));
 
   const status = document.getElementById("status");
 
   if (profit > 0) {
-    status.textContent = "✓ Your business is expected to generate a profit.";
+
+    status.textContent =
+      "✓ Your business is expected to generate a profit.";
+
   } else if (profit === 0) {
-    status.textContent = "Your business is exactly at break-even.";
+
+    status.textContent =
+      "Your business is exactly at break-even.";
+
   } else {
-    status.textContent = "Your business is expected to make a loss. Consider increasing sales or reducing costs.";
+
+    status.textContent =
+      "Your business is expected to make a loss. Consider increasing sales or reducing costs.";
+
   }
+
 }
 
 calculate();
+
+
+// Scroll reveal animation
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+
+    }
+
+  });
+
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
 </script>
 
 </body>
