@@ -3,274 +3,553 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Introduction | Ronak Studio</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+
 <style>
+
 :root {
-  --dark: #20231f;
-  --cream: #f5f4ed;
-  --lime: #c5ed65;
-  --muted: #77796f;
+  --dark:#20231f;
+  --cream:#f5f4ed;
+  --lime:#c5ed65;
+  --muted:#77796f;
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
 }
 
 body {
-  background: var(--cream);
-  color: var(--dark);
-  font-family: Arial, sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
 }
 
+/* PRELOADER */
+
+.loader {
+  position:fixed;
+  inset:0;
+  background:var(--dark);
+  z-index:9999;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:var(--lime);
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:5px;
+  transition:opacity .8s ease,visibility .8s;
+}
+
+.loader.hide {
+  opacity:0;
+  visibility:hidden;
+}
+
+/* NAVIGATION */
+
 nav {
-  padding: 25px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #deded5;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  padding:23px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #deded5;
+  background:rgba(245,244,237,.85);
+  backdrop-filter:blur(15px);
+  transition:.3s;
+}
+
+nav.scrolled {
+  padding-top:15px;
+  padding-bottom:15px;
+  box-shadow:0 5px 25px rgba(0,0,0,.05);
 }
 
 .logo {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 2px;
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:2px;
 }
 
 nav a {
-  color: var(--dark);
-  text-decoration: none;
-  margin-left: 25px;
-  font-size: 13px;
+  color:var(--dark);
+  text-decoration:none;
+  margin-left:25px;
+  font-size:13px;
+  position:relative;
 }
 
-nav a:hover {
-  color: #789b25;
+nav a::after {
+  content:"";
+  position:absolute;
+  bottom:-5px;
+  left:0;
+  width:0;
+  height:2px;
+  background:#829d3b;
+  transition:width .3s;
 }
+
+nav a:hover::after {
+  width:100%;
+}
+
+/* HERO */
 
 .container {
-  max-width: 1150px;
-  margin: auto;
-  padding: 85px 30px;
+  max-width:1150px;
+  margin:auto;
+  padding:100px 30px;
+  position:relative;
 }
 
 .label {
-  color: #829d3b;
-  letter-spacing: 3px;
-  font-size: 12px;
-  font-weight: bold;
-  margin-bottom: 25px;
+  color:#829d3b;
+  letter-spacing:3px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:30px;
+  animation:fadeUp 1s ease both;
 }
 
 .content {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 75px;
-  align-items: center;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:75px;
+  align-items:center;
 }
 
+/* HERO TEXT */
+
 h1 {
-  font-size: clamp(48px, 7vw, 85px);
-  line-height: 1.05;
-  letter-spacing: -4px;
-  margin-bottom: 30px;
+  font-size:clamp(55px,8vw,100px);
+  line-height:1.05;
+  letter-spacing:-5px;
+  margin-bottom:30px;
+  animation:fadeUp 1s .2s both;
 }
 
 h1 span {
-  color: #829d3b;
+  color:#829d3b;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
 }
 
 .description {
-  max-width: 540px;
-  font-size: 17px;
-  line-height: 1.9;
-  color: #62645d;
+  max-width:540px;
+  font-size:16px;
+  line-height:2;
+  color:#62645d;
+  animation:fadeUp 1s .4s both;
 }
 
+/* HERO GLOW */
+
+.glow {
+  position:absolute;
+  width:350px;
+  height:350px;
+  background:rgba(197,237,101,.18);
+  filter:blur(100px);
+  border-radius:50%;
+  z-index:-1;
+  top:100px;
+  right:0;
+  animation:glowMove 7s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove {
+  from {transform:translate(0,0);}
+  to {transform:translate(-100px,100px);}
+}
+
+/* PHOTO CARD */
+
 .photo-card {
-  background: #e8e8dc;
-  padding: 14px;
-  border-radius: 5px;
-  max-width: 340px;
-  margin: auto;
-  transform: rotate(2deg);
+  background:#e8e8dc;
+  padding:14px;
+  border-radius:5px;
+  max-width:340px;
+  margin:auto;
+  transform:rotate(2deg);
+  box-shadow:0 20px 50px rgba(0,0,0,.08);
+  animation:photoAppear 1.2s .4s both, float 5s ease-in-out 1.6s infinite;
+  transition:transform .5s,box-shadow .5s;
+}
+
+.photo-card:hover {
+  transform:rotate(0deg) scale(1.04);
+  box-shadow:0 30px 70px rgba(0,0,0,.13);
 }
 
 .photo-card img {
-  display: block;
-  width: 100%;
-  height: 390px;
-  object-fit: cover;
-  object-position: center 25%;
-  border-radius: 3px;
+  display:block;
+  width:100%;
+  height:390px;
+  object-fit:cover;
+  object-position:center 25%;
+  border-radius:3px;
 }
 
 .photo-caption {
-  padding: 17px 5px 5px;
-  font-size: 12px;
-  letter-spacing: 2px;
-  color: #66685f;
+  padding:17px 5px 5px;
+  font-size:11px;
+  letter-spacing:2px;
+  color:#66685f;
 }
+
+/* DIVIDER */
 
 .divider {
-  border: none;
-  border-top: 1px solid #d8d8ce;
-  margin: 75px 0 40px;
+  border:none;
+  border-top:1px solid #d8d8ce;
+  margin:75px 0 50px;
 }
 
+/* BOTTOM CONTENT */
+
 .bottom {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 50px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
 }
 
 h2 {
-  font-size: 28px;
-  margin-bottom: 20px;
+  font-size:29px;
+  margin-bottom:20px;
+  letter-spacing:-1px;
 }
 
 .bottom p {
-  color: #686a62;
-  line-height: 1.8;
+  color:#686a62;
+  line-height:1.9;
+  font-size:15px;
 }
 
+/* TAGS */
+
 .tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:20px;
 }
 
 .tags span {
-  padding: 12px 16px;
-  border: 1px solid #d2d3c7;
-  border-radius: 30px;
-  font-size: 12px;
+  padding:13px 18px;
+  border:1px solid #d2d3c7;
+  border-radius:30px;
+  font-size:12px;
+  cursor:default;
+  transition:all .3s ease;
 }
+
+.tags span:hover {
+  background:var(--lime);
+  border-color:var(--lime);
+  transform:translateY(-5px);
+  box-shadow:0 8px 20px rgba(130,157,59,.15);
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.active {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* FOOTER */
 
 footer {
-  background: var(--dark);
-  color: white;
-  padding: 35px 8%;
-  text-align: center;
-  font-size: 12px;
-  letter-spacing: 1px;
+  background:var(--dark);
+  color:white;
+  padding:40px 8%;
+  text-align:center;
+  font-size:11px;
+  letter-spacing:2px;
 }
 
-@media(max-width: 750px) {
+footer span {
+  color:var(--lime);
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+  from {
+    opacity:0;
+    transform:translateY(30px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes photoAppear {
+  from {
+    opacity:0;
+    transform:translateX(50px) rotate(5deg);
+  }
+  to {
+    opacity:1;
+    transform:translateX(0) rotate(2deg);
+  }
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0) rotate(2deg);}
+  50% {transform:translateY(-12px) rotate(2deg);}
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+
   nav {
-    padding: 22px;
+    padding:20px;
   }
 
   nav a {
-    margin-left: 12px;
-    font-size: 11px;
+    margin-left:10px;
+    font-size:11px;
   }
 
   .container {
-    padding: 55px 24px;
+    padding:65px 24px;
   }
 
   .content {
-    grid-template-columns: 1fr;
-    gap: 45px;
+    grid-template-columns:1fr;
+    gap:45px;
   }
 
   h1 {
-    letter-spacing: -2px;
+    letter-spacing:-3px;
   }
 
   .photo-card {
-    max-width: 290px;
+    max-width:290px;
   }
 
   .photo-card img {
-    height: 340px;
+    height:340px;
   }
 
   .bottom {
-    grid-template-columns: 1fr;
-    gap: 35px;
+    grid-template-columns:1fr;
+    gap:40px;
+  }
+
+  .glow {
+    width:200px;
+    height:200px;
   }
 }
+
+/* REDUCE MOTION */
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation:none !important;
+    transition:none !important;
+    scroll-behavior:auto !important;
+  }
+
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
+}
+
 </style>
 </head>
 
 <body>
 
-<nav>
+<!-- LOADER -->
+
+<div class="loader" id="loader">
+  R / S
+</div>
+
+<!-- NAVIGATION -->
+
+<nav id="navbar">
+
   <div class="logo">RONAK / STUDIO</div>
+
   <div>
     <a href="introduction.html">Home</a>
-    <a href="introduction.html">About</a>
+    <a href="introduction.html#about">About</a>
     <a href="lab.html">Projects</a>
-    <a href="introduction.html#contact">Contact</a>
+    <a href="#contact">Contact</a>
   </div>
+
 </nav>
 
-<main class="container">
+<main class="container" id="about">
 
-  <div class="label">A LITTLE ABOUT ME / 001</div>
+<div class="glow"></div>
 
-  <section class="content">
+<div class="label">A LITTLE ABOUT ME / 001</div>
 
-    <div>
-      <h1>Hello,<br>I'm <span>Ronak.</span></h1>
+<section class="content">
 
-      <p class="description">
-        I'm interested in the intersection of finance, business
-        and technology. I enjoy understanding how businesses work,
-        exploring data and turning complex information into
-        practical solutions.
-        <br><br>
-        Through my projects, I experiment with financial analysis,
-        business planning, data visualisation and digital marketing.
-        My goal is to create work that solves real problems and
-        makes better decisions possible.
-      </p>
+  <div>
+
+    <h1>
+      Hello,<br>
+      I'm <span>Ronak.</span>
+    </h1>
+
+    <p class="description">
+
+      I'm interested in the intersection of finance, business
+      and technology. I enjoy understanding how businesses work,
+      exploring data and turning complex information into
+      practical solutions.
+
+      <br><br>
+
+      Through my projects, I experiment with financial analysis,
+      business planning, data visualisation and digital marketing.
+      My goal is to create work that solves real problems and
+      makes better decisions possible.
+
+    </p>
+
+  </div>
+
+  <div class="photo-card">
+
+    <img src="assets/ronak-profile.jpg" alt="Ronak">
+
+    <div class="photo-caption">
+      RONAK — CREATIVE MIND & ANALYST
     </div>
 
-    <div class="photo-card">
-      <img src="assets/ronak-profile.jpg" alt="Ronak">
-      <div class="photo-caption">RONAK — CREATIVE MIND & ANALYST</div>
+  </div>
+
+</section>
+
+<hr class="divider">
+
+<section class="bottom">
+
+  <div class="reveal">
+
+    <h2>What I explore.</h2>
+
+    <p>
+      I like learning by building. From analysing company
+      performance to creating business tools, I focus on
+      practical applications of what I learn.
+    </p>
+
+  </div>
+
+  <div class="reveal">
+
+    <h2>Areas of interest.</h2>
+
+    <div class="tags">
+
+      <span>Finance</span>
+      <span>Business Analytics</span>
+      <span>Stock Market</span>
+      <span>Digital Marketing</span>
+      <span>Data Analysis</span>
+      <span>Business Strategy</span>
+
     </div>
 
-  </section>
+  </div>
 
-  <hr class="divider">
-
-  <section class="bottom">
-
-    <div>
-      <h2>What I explore.</h2>
-      <p>
-        I like learning by building. From analysing company
-        performance to creating business tools, I focus on
-        practical applications of what I learn.
-      </p>
-    </div>
-
-    <div>
-      <h2>Areas of interest.</h2>
-      <div class="tags">
-        <span>Finance</span>
-        <span>Business Analytics</span>
-        <span>Stock Market</span>
-        <span>Digital Marketing</span>
-        <span>Data Analysis</span>
-        <span>Business Strategy</span>
-      </div>
-    </div>
-
-  </section>
+</section>
 
 </main>
 
-<footer>
-  RONAK / STUDIO — MAKE THE COMPLICATED WORK BETTER.
+<footer id="contact">
+
+  RONAK / STUDIO — <span>MAKE THE COMPLICATED WORK BETTER.</span>
+
 </footer>
+
+<script>
+
+/* PRELOADER */
+
+window.addEventListener("load",function(){
+
+  setTimeout(function(){
+    document.getElementById("loader").classList.add("hide");
+  },500);
+
+});
+
+/* NAVBAR SCROLL */
+
+window.addEventListener("scroll",function(){
+
+  const nav=document.getElementById("navbar");
+
+  if(window.scrollY>30){
+    nav.classList.add("scrolled");
+  }else{
+    nav.classList.remove("scrolled");
+  }
+
+});
+
+/* SCROLL REVEAL */
+
+const observer=new IntersectionObserver(function(entries){
+
+  entries.forEach(function(entry){
+
+    if(entry.isIntersecting){
+
+      entry.target.classList.add("active");
+
+      observer.unobserve(entry.target);
+
+    }
+
+  });
+
+},{threshold:0.15});
+
+document.querySelectorAll(".reveal").forEach(function(el){
+
+  observer.observe(el);
+
+});
+
+</script>
 
 </body>
 </html>
