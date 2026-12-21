@@ -6,7 +6,12 @@
 
 <title>The Lab | Ronak Studio</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
+
 :root {
   --dark:#20231f;
   --cream:#f5f4ed;
@@ -20,18 +25,37 @@
   box-sizing:border-box;
 }
 
+html {
+  scroll-behavior:smooth;
+}
+
 body {
   background:var(--cream);
   color:var(--dark);
-  font-family:Arial,sans-serif;
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
 }
 
+/* NAVIGATION */
+
 nav {
-  padding:25px 8%;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  padding:22px 8%;
   display:flex;
   justify-content:space-between;
   align-items:center;
   border-bottom:1px solid #deded5;
+  background:rgba(245,244,237,.85);
+  backdrop-filter:blur(18px);
+  transition:.3s;
+}
+
+nav.scrolled {
+  padding-top:14px;
+  padding-bottom:14px;
+  box-shadow:0 5px 25px rgba(0,0,0,.05);
 }
 
 .logo {
@@ -45,12 +69,59 @@ nav a {
   color:var(--dark);
   margin-left:25px;
   font-size:13px;
+  position:relative;
 }
+
+nav a::after {
+  content:"";
+  position:absolute;
+  bottom:-6px;
+  left:0;
+  height:2px;
+  width:0;
+  background:#829d3b;
+  transition:.3s;
+}
+
+nav a:hover::after {
+  width:100%;
+}
+
+/* CONTAINER */
 
 .container {
   max-width:1150px;
   margin:auto;
-  padding:85px 30px;
+  padding:90px 30px;
+}
+
+/* HERO */
+
+.hero {
+  position:relative;
+  overflow:hidden;
+}
+
+.aurora {
+  position:absolute;
+  width:400px;
+  height:400px;
+  border-radius:50%;
+  background:rgba(197,237,101,.25);
+  filter:blur(110px);
+  right:-100px;
+  top:0;
+  z-index:-1;
+  animation:aurora 8s infinite alternate ease-in-out;
+}
+
+@keyframes aurora {
+  from {
+    transform:translate(0,0);
+  }
+  to {
+    transform:translate(-120px,100px);
+  }
 }
 
 .label {
@@ -59,13 +130,15 @@ nav a {
   letter-spacing:3px;
   font-weight:bold;
   margin-bottom:25px;
+  animation:fadeUp .8s both;
 }
 
 h1 {
-  font-size:clamp(48px,8vw,100px);
-  letter-spacing:-5px;
+  font-size:clamp(55px,9vw,110px);
+  letter-spacing:-6px;
   line-height:1;
   margin-bottom:30px;
+  animation:fadeUp .9s .2s both;
 }
 
 h1 span {
@@ -73,25 +146,37 @@ h1 span {
 }
 
 .intro {
-  max-width:600px;
+  max-width:620px;
   font-size:17px;
   line-height:1.9;
   color:#686a62;
+  animation:fadeUp .9s .4s both;
 }
+
+/* STATS */
 
 .stats {
   display:flex;
-  gap:70px;
-  margin:65px 0;
-  padding:30px 0;
+  gap:80px;
+  margin:70px 0;
+  padding:35px 0;
   border-top:1px solid #d8d8ce;
   border-bottom:1px solid #d8d8ce;
 }
 
+.stat {
+  transition:.3s;
+}
+
+.stat:hover {
+  transform:translateY(-5px);
+}
+
 .stat strong {
   display:block;
-  font-size:30px;
+  font-size:36px;
   margin-bottom:8px;
+  letter-spacing:-2px;
 }
 
 .stat small {
@@ -99,6 +184,8 @@ h1 span {
   letter-spacing:1px;
   font-size:11px;
 }
+
+/* SECTION HEADING */
 
 .section-heading {
   display:flex;
@@ -117,26 +204,59 @@ h2 {
   font-size:13px;
 }
 
+/* PROJECT GRID */
+
 .grid {
   display:grid;
   grid-template-columns:repeat(2,1fr);
-  gap:20px;
+  gap:22px;
 }
 
+/* SPOTLIGHT CARDS */
+
 .card {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
   background:#eaeae0;
-  padding:32px;
-  min-height:270px;
+  padding:35px;
+  min-height:290px;
   border:1px solid #deded2;
-  transition:.3s;
   display:flex;
   flex-direction:column;
+  transition:transform .4s ease,
+             border-color .4s ease,
+             box-shadow .4s ease;
+  --mouse-x:50%;
+  --mouse-y:50%;
+}
+
+.card::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(
+    350px circle at var(--mouse-x) var(--mouse-y),
+    rgba(197,237,101,.28),
+    transparent 65%
+  );
+  opacity:0;
+  transition:opacity .3s;
+  z-index:-1;
+  pointer-events:none;
+}
+
+.card:hover::before {
+  opacity:1;
 }
 
 .card:hover {
-  transform:translateY(-6px);
-  background:#e2e7d4;
+  transform:translateY(-8px);
+  border-color:#b8d66a;
+  box-shadow:0 18px 40px rgba(32,35,31,.08);
 }
+
+/* CARD CONTENT */
 
 .number {
   color:#829d3b;
@@ -154,8 +274,13 @@ h2 {
 }
 
 .card h3 {
-  font-size:25px;
+  font-size:26px;
   margin-bottom:14px;
+  transition:transform .3s;
+}
+
+.card:hover h3 {
+  transform:translateX(5px);
 }
 
 .card p {
@@ -165,6 +290,8 @@ h2 {
   flex-grow:1;
 }
 
+/* BUTTON */
+
 .card a {
   display:inline-block;
   margin-top:25px;
@@ -173,53 +300,116 @@ h2 {
   font-size:12px;
   font-weight:bold;
   border-bottom:1px solid #829d3b;
-  padding-bottom:6px;
+  padding-bottom:7px;
   width:max-content;
+  transition:.3s;
 }
 
+.card a:hover {
+  color:#829d3b;
+  padding-left:5px;
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+
+.reveal.active {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* NOTE */
+
 .note {
-  margin-top:75px;
+  margin-top:85px;
   background:var(--dark);
   color:white;
-  padding:45px;
+  padding:55px;
+  position:relative;
+  overflow:hidden;
+  transition:transform .4s;
+}
+
+.note::after {
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  background:rgba(197,237,101,.13);
+  filter:blur(65px);
+  right:-40px;
+  top:-60px;
 }
 
 .note h2 {
   color:var(--lime);
   margin-bottom:15px;
+  position:relative;
+  z-index:1;
 }
 
 .note p {
   color:#c7c9bd;
-  line-height:1.8;
+  line-height:1.9;
   max-width:650px;
+  position:relative;
+  z-index:1;
 }
+
+/* FOOTER */
 
 footer {
   background:var(--dark);
   color:white;
-  padding:30px;
+  padding:35px;
   text-align:center;
   font-size:11px;
   letter-spacing:2px;
 }
 
+footer span {
+  color:var(--lime);
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+  from {
+    opacity:0;
+    transform:translateY(30px);
+  }
+
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
 @media(max-width:700px) {
+
   nav {
     padding:20px;
   }
 
   nav a {
-    margin-left:12px;
+    margin-left:10px;
     font-size:11px;
   }
 
   .container {
-    padding:55px 22px;
+    padding:60px 22px;
   }
 
   h1 {
-    letter-spacing:-2px;
+    letter-spacing:-3px;
   }
 
   .grid {
@@ -227,7 +417,7 @@ footer {
   }
 
   .stats {
-    gap:25px;
+    gap:30px;
     flex-wrap:wrap;
   }
 
@@ -239,41 +429,81 @@ footer {
     margin-top:10px;
   }
 
+  .card {
+    padding:28px;
+    min-height:270px;
+  }
+
   .note {
-    padding:30px;
+    padding:35px 25px;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation:none !important;
+    transition:none !important;
+    scroll-behavior:auto !important;
+  }
+
+  .reveal {
+    opacity:1;
+    transform:none;
   }
 }
+
 </style>
 </head>
 
 <body>
 
-<nav>
+<!-- NAVIGATION -->
+
+<nav id="navbar">
+
   <div class="logo">RONAK / STUDIO</div>
+
   <div>
     <a href="introduction.html">Home</a>
     <a href="introduction.html">About</a>
     <a href="lab.html">Projects</a>
     <a href="introduction.html#contact">Contact</a>
   </div>
+
 </nav>
 
 <main class="container">
 
-  <div class="label">RONAK / STUDIO — EXPERIMENTAL SPACE</div>
+  <!-- HERO -->
 
-  <h1>THE <span>LAB.</span></h1>
+  <section class="hero">
 
-  <p class="intro">
-    A collection of experiments, analytical projects and
-    practical business solutions. This is where finance,
-    technology, marketing and creativity come together
-    to solve real-world problems.
-  </p>
+    <div class="aurora"></div>
 
-  <section class="stats">
+    <div class="label">
+      RONAK / STUDIO — EXPERIMENTAL SPACE
+    </div>
+
+    <h1>THE <span>LAB.</span></h1>
+
+    <p class="intro">
+      A collection of experiments, analytical projects and
+      practical business solutions. This is where finance,
+      technology, marketing and creativity come together
+      to solve real-world problems.
+    </p>
+
+  </section>
+
+  <!-- STATS -->
+
+  <section class="stats reveal">
+
     <div class="stat">
-      <strong>05</strong>
+      <strong>06</strong>
       <small>PROJECT CONCEPTS</small>
     </div>
 
@@ -286,16 +516,22 @@ footer {
       <strong>∞</strong>
       <small>IDEAS TO EXPLORE</small>
     </div>
+
   </section>
 
-  <div class="section-heading">
+  <!-- PROJECTS -->
+
+  <div class="section-heading reveal">
+
     <h2>Selected experiments.</h2>
+
     <p>Ideas built around practical problems.</p>
+
   </div>
 
   <section class="grid">
 
-    <article class="card">
+    <article class="card reveal">
       <div class="number">01 / FINANCE</div>
       <div class="category">FINANCIAL ANALYSIS</div>
       <h3>Stockwise</h3>
@@ -306,7 +542,7 @@ footer {
       <a href="projects/stockwise.html">EXPLORE PROJECT ↗</a>
     </article>
 
-    <article class="card">
+    <article class="card reveal">
       <div class="number">02 / MARKETING</div>
       <div class="category">LEAD GENERATION</div>
       <h3>Leadloop</h3>
@@ -317,7 +553,7 @@ footer {
       <a href="projects/leadloop.html">EXPLORE PROJECT ↗</a>
     </article>
 
-    <article class="card">
+    <article class="card reveal">
       <div class="number">03 / BUSINESS</div>
       <div class="category">BUSINESS PLANNING</div>
       <h3>MarginMap</h3>
@@ -328,7 +564,7 @@ footer {
       <a href="projects/marginmap.html">EXPLORE PROJECT ↗</a>
     </article>
 
-    <article class="card">
+    <article class="card reveal">
       <div class="number">04 / MARKETING</div>
       <div class="category">CAMPAIGN ANALYTICS</div>
       <h3>Campaign Signal</h3>
@@ -339,7 +575,7 @@ footer {
       <a href="projects/campaignsignal.html">EXPLORE PROJECT ↗</a>
     </article>
 
-    <article class="card">
+    <article class="card reveal">
       <div class="number">05 / OPERATIONS</div>
       <div class="category">BUSINESS OPERATIONS</div>
       <h3>Opsminute</h3>
@@ -349,33 +585,114 @@ footer {
       </p>
       <a href="projects/opsminute.html">EXPLORE PROJECT ↗</a>
     </article>
-    <article class="card">
-  <div class="number">06 / BUSINESS</div>
-  <div class="category">FINANCIAL PLANNING</div>
-  <h3>Break-even Calculator</h3>
-  <p>
-    Calculate the sales required to cover business costs
-    and understand your expected monthly profitability.
-  </p>
-  <a href="projects/break-even.html">EXPLORE TOOL ↗</a>
+
+    <article class="card reveal">
+      <div class="number">06 / BUSINESS</div>
+      <div class="category">FINANCIAL PLANNING</div>
+      <h3>Break-even Calculator</h3>
+      <p>
+        Calculate the sales required to cover business costs
+        and understand your expected monthly profitability.
+      </p>
+      <a href="projects/break-even.html">EXPLORE TOOL ↗</a>
     </article>
 
   </section>
 
-  <section class="note">
+  <!-- NOTE -->
+
+  <section class="note reveal">
+
     <h2>Curiosity drives the process.</h2>
+
     <p>
       Every project begins with a question, a problem
       or an observation. The goal is to explore ideas,
       understand the numbers and develop practical solutions.
     </p>
+
   </section>
 
 </main>
 
 <footer>
-  RONAK / STUDIO — MAKE THE COMPLICATED WORK BETTER.
+
+  RONAK / STUDIO — <span>MAKE THE COMPLICATED WORK BETTER.</span>
+
 </footer>
+
+<script>
+
+/* NAVBAR */
+
+const navbar = document.getElementById("navbar");
+
+window.addEventListener("scroll", () => {
+
+  navbar.classList.toggle("scrolled", window.scrollY > 30);
+
+});
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver((entries) => {
+
+  entries.forEach(entry => {
+
+    if(entry.isIntersecting) {
+
+      entry.target.classList.add("active");
+
+      observer.unobserve(entry.target);
+
+    }
+
+  });
+
+}, {
+  threshold:0.12
+});
+
+document.querySelectorAll(".reveal").forEach((element,index) => {
+
+  element.style.transitionDelay = (index % 2) * 100 + "ms";
+
+  observer.observe(element);
+
+});
+
+/* MOUSE FOLLOWING SPOTLIGHT */
+
+document.querySelectorAll(".card").forEach(card => {
+
+  card.addEventListener("mousemove", event => {
+
+    const rect = card.getBoundingClientRect();
+
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    card.style.setProperty("--mouse-x", x + "px");
+    card.style.setProperty("--mouse-y", y + "px");
+
+  });
+
+});
+
+/* CARD RESET */
+
+document.querySelectorAll(".card").forEach(card => {
+
+  card.addEventListener("mouseleave", () => {
+
+    card.style.setProperty("--mouse-x","50%");
+    card.style.setProperty("--mouse-y","50%");
+
+  });
+
+});
+
+</script>
 
 </body>
 </html>
