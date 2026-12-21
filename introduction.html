@@ -8,11 +8,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
-
 :root {
   --dark:#20231f;
   --cream:#f5f4ed;
@@ -29,9 +27,7 @@
   box-sizing:border-box;
 }
 
-html {
-  scroll-behavior:smooth;
-}
+html { scroll-behavior:smooth; }
 
 body {
   background:var(--cream);
@@ -44,12 +40,6 @@ a {
   color:inherit;
   text-decoration:none;
 }
-
-button {
-  font-family:inherit;
-}
-
-/* LOADER */
 
 .loader {
   position:fixed;
@@ -121,9 +111,7 @@ nav.scrolled {
   transition:.3s;
 }
 
-.nav-links a:hover::after {
-  width:100%;
-}
+.nav-links a:hover::after { width:100%; }
 
 /* COMMON */
 
@@ -284,7 +272,7 @@ nav.scrolled {
   transform:translateY(-4px);
 }
 
-/* HERO PHOTO */
+/* PHOTO */
 
 .photo-area {
   position:relative;
@@ -353,9 +341,7 @@ nav.scrolled {
   border-right:1px solid #454940;
 }
 
-.stat:last-child {
-  border:none;
-}
+.stat:last-child { border:none; }
 
 .stat strong {
   display:block;
@@ -414,9 +400,7 @@ nav.scrolled {
 
 /* JOURNEY */
 
-.journey {
-  background:#eaeae0;
-}
+.journey { background:#eaeae0; }
 
 .journey-grid {
   display:grid;
@@ -481,9 +465,7 @@ nav.scrolled {
   transform:translateY(-7px);
 }
 
-.interest-card:hover p {
-  color:#c4c5bd;
-}
+.interest-card:hover p { color:#c4c5bd; }
 
 .interest-icon {
   font-size:27px;
@@ -509,13 +491,9 @@ nav.scrolled {
   color:white;
 }
 
-.approach .section-title {
-  color:white;
-}
+.approach .section-title { color:white; }
 
-.approach .section-description {
-  color:#c0c1b9;
-}
+.approach .section-description { color:#c0c1b9; }
 
 .approach-grid {
   display:grid;
@@ -619,12 +597,20 @@ nav.scrolled {
   padding-bottom:5px;
 }
 
-/* FINAL MESSAGE */
+/* CONTACT SECTION */
 
 .final-message {
   background:var(--lime);
-  padding:80px 30px;
+  padding:90px 25px;
   text-align:center;
+}
+
+.contact-label {
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  letter-spacing:3px;
+  color:#566632;
+  margin-bottom:22px;
 }
 
 .final-message h2 {
@@ -632,6 +618,12 @@ nav.scrolled {
   letter-spacing:-2px;
   max-width:800px;
   margin:0 auto 20px;
+  line-height:1.15;
+}
+
+.final-message h2 span {
+  font-family:'Playfair Display',serif;
+  font-style:italic;
 }
 
 .final-message p {
@@ -642,20 +634,29 @@ nav.scrolled {
   color:#424a31;
 }
 
-.final-message a {
+.contact-email {
   display:inline-block;
   margin-top:30px;
-  padding:16px 25px;
+  padding:17px 27px;
   background:var(--dark);
   color:white;
   font-size:12px;
   font-weight:700;
+  letter-spacing:1px;
   transition:.3s;
 }
 
-.final-message a:hover {
+.contact-email:hover {
   transform:translateY(-5px);
   box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+.contact-address {
+  display:block;
+  margin-top:18px;
+  font-family:'DM Mono',monospace;
+  font-size:12px;
+  color:#424a31;
 }
 
 /* FOOTER */
@@ -692,6 +693,7 @@ footer {
 .footer-links {
   display:flex;
   gap:25px;
+  flex-wrap:wrap;
 }
 
 .footer-links a {
@@ -700,9 +702,7 @@ footer {
   transition:.3s;
 }
 
-.footer-links a:hover {
-  color:var(--lime);
-}
+.footer-links a:hover { color:var(--lime); }
 
 .footer-bottom {
   padding-top:25px;
@@ -753,55 +753,29 @@ footer {
 }
 
 @keyframes float {
-  0%,100% {
-    transform:translateY(0) rotate(3deg);
-  }
-  50% {
-    transform:translateY(-12px) rotate(3deg);
-  }
+  0%,100% { transform:translateY(0) rotate(3deg); }
+  50% { transform:translateY(-12px) rotate(3deg); }
 }
 
 /* RESPONSIVE */
 
 @media(max-width:850px) {
-
-  .hero-grid {
-    gap:35px;
-  }
-
-  .about-grid {
-    gap:40px;
-  }
-
-  .interest-grid {
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .approach-grid {
-    grid-template-columns:repeat(2,1fr);
-  }
-
+  .hero-grid { gap:35px; }
+  .about-grid { gap:40px; }
+  .interest-grid { grid-template-columns:repeat(2,1fr); }
+  .approach-grid { grid-template-columns:repeat(2,1fr); }
 }
 
 @media(max-width:650px) {
-
   nav {
     padding:18px 20px;
     flex-wrap:wrap;
     gap:15px;
   }
 
-  .logo {
-    font-size:16px;
-  }
-
-  .nav-links {
-    gap:13px;
-  }
-
-  .nav-links a {
-    font-size:10px;
-  }
+  .logo { font-size:16px; }
+  .nav-links { gap:13px; }
+  .nav-links a { font-size:10px; }
 
   .container {
     padding-left:23px;
@@ -829,39 +803,22 @@ footer {
     letter-spacing:-4px;
   }
 
-  .hero-description {
-    font-size:14px;
-  }
+  .hero-description { font-size:14px; }
 
-  .photo-card {
-    max-width:290px;
-  }
+  .photo-card { max-width:290px; }
+  .photo-card img { height:350px; }
+  .photo-note { left:0; }
 
-  .photo-card img {
-    height:350px;
-  }
-
-  .photo-note {
-    left:0;
-  }
-
-  .stats-grid {
-    grid-template-columns:1fr;
-  }
+  .stats-grid { grid-template-columns:1fr; }
 
   .stat {
     border-right:none;
     border-bottom:1px solid #454940;
   }
 
-  .stat:last-child {
-    border:none;
-  }
+  .stat:last-child { border:none; }
 
-  .about-grid {
-    grid-template-columns:1fr;
-    gap:30px;
-  }
+  .about-grid { grid-template-columns:1fr; gap:30px; }
 
   .journey-grid,
   .interest-grid,
@@ -869,23 +826,17 @@ footer {
     grid-template-columns:1fr;
   }
 
-  .approach-grid {
-    grid-template-columns:1fr 1fr;
-  }
+  .approach-grid { grid-template-columns:1fr 1fr; }
 
   .footer-top {
     align-items:flex-start;
     flex-direction:column;
   }
 
-  .footer-links {
-    flex-wrap:wrap;
-  }
-
+  .footer-links { flex-wrap:wrap; }
 }
 
 @media(prefers-reduced-motion:reduce) {
-
   *,
   *::before,
   *::after {
@@ -898,19 +849,13 @@ footer {
     opacity:1;
     transform:none;
   }
-
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- LOADER -->
-
-<div class="loader" id="loader">
-  R / S
-</div>
+<div class="loader" id="loader">R / S</div>
 
 <!-- NAVIGATION -->
 
@@ -930,8 +875,7 @@ footer {
 
 </nav>
 
-
-<!-- HERO SECTION -->
+<!-- HERO -->
 
 <section class="hero container" id="home">
 
@@ -952,7 +896,6 @@ footer {
       </h1>
 
       <p class="hero-description">
-
         Welcome to my creative and analytical space.
 
         I'm interested in finance, business, technology and
@@ -961,7 +904,6 @@ footer {
         I enjoy exploring data, studying business performance,
         analysing financial information and building projects
         that connect knowledge with real-world applications.
-
       </p>
 
       <div class="hero-buttons">
@@ -977,7 +919,6 @@ footer {
       </div>
 
     </div>
-
 
     <div class="photo-area">
 
@@ -1001,8 +942,7 @@ footer {
 
 </section>
 
-
-<!-- STATS / INTRO STRIP -->
+<!-- STATS -->
 
 <section class="stats">
 
@@ -1027,8 +967,7 @@ footer {
 
 </section>
 
-
-<!-- ABOUT ME -->
+<!-- ABOUT -->
 
 <section class="section container" id="about">
 
@@ -1036,9 +975,7 @@ footer {
 
     <div class="about-text reveal">
 
-      <div class="section-label">
-        01 / ABOUT ME
-      </div>
+      <div class="section-label">01 / ABOUT ME</div>
 
       <h2 class="section-title">
         More than just numbers.
@@ -1073,12 +1010,9 @@ footer {
 
     </div>
 
-
     <div class="about-card reveal">
 
-      <div class="section-label">
-        MY PERSONAL PHILOSOPHY
-      </div>
+      <div class="section-label">MY PERSONAL PHILOSOPHY</div>
 
       <div class="quote">
         "Good ideas become valuable when you turn them into
@@ -1100,76 +1034,55 @@ footer {
 
 </section>
 
-
 <!-- MY JOURNEY -->
 
 <section class="section journey">
 
   <div class="container">
 
-    <div class="section-label reveal">
-      02 / MY JOURNEY
-    </div>
+    <div class="section-label reveal">02 / MY JOURNEY</div>
 
     <h2 class="section-title reveal">
-      Learning through
-      <span>exploration.</span>
+      Learning through <span>exploration.</span>
     </h2>
 
     <p class="section-description reveal">
-
       My journey is built around discovering new concepts,
       understanding how they work and applying that knowledge
       through practical projects.
-
     </p>
-
 
     <div class="journey-grid">
 
       <div class="journey-card reveal">
-
         <div class="journey-number">01 / DISCOVER</div>
-
         <h3>Explore new ideas.</h3>
-
         <p>
           I explore topics across finance, business, analytics
           and technology. I enjoy understanding the fundamentals
           and discovering how different fields connect with
           each other.
         </p>
-
       </div>
 
-
       <div class="journey-card reveal">
-
         <div class="journey-number">02 / UNDERSTAND</div>
-
         <h3>Connect the concepts.</h3>
-
         <p>
           I focus on understanding the logic behind information,
           learning how to interpret data and recognising the
           factors that influence business and financial decisions.
         </p>
-
       </div>
 
-
       <div class="journey-card reveal">
-
         <div class="journey-number">03 / CREATE</div>
-
         <h3>Build practical projects.</h3>
-
         <p>
           I apply what I learn by developing project concepts,
           creating analytical tools and presenting ideas in
           a structured and understandable way.
         </p>
-
       </div>
 
     </div>
@@ -1178,124 +1091,87 @@ footer {
 
 </section>
 
-
-<!-- AREAS OF INTEREST -->
+<!-- INTERESTS -->
 
 <section class="section container" id="interests">
 
-  <div class="section-label reveal">
-    03 / WHAT I EXPLORE
-  </div>
+  <div class="section-label reveal">03 / WHAT I EXPLORE</div>
 
   <h2 class="section-title reveal">
-    Areas that keep
-    <span>me curious.</span>
+    Areas that keep <span>me curious.</span>
   </h2>
 
   <p class="section-description reveal">
-
     My interests cover several connected disciplines.
     Each one offers a different way to understand problems,
     discover opportunities and create better solutions.
-
   </p>
-
 
   <div class="interest-grid">
 
     <div class="interest-card reveal">
-
       <div class="interest-icon">₹</div>
-
       <h3>Finance</h3>
-
       <p>
         Understanding financial statements, budgeting,
         profitability, business performance and the
         financial decisions that influence organisations.
       </p>
-
     </div>
 
-
     <div class="interest-card reveal">
-
       <div class="interest-icon">◫</div>
-
       <h3>Business Analytics</h3>
-
       <p>
         Exploring business data, identifying patterns,
         interpreting performance indicators and using
         information to support better decisions.
       </p>
-
     </div>
 
-
     <div class="interest-card reveal">
-
       <div class="interest-icon">↗</div>
-
       <h3>Stock Market</h3>
-
       <p>
         Learning about companies, market movements,
         financial performance, investment concepts
         and the factors that influence stock prices.
       </p>
-
     </div>
 
-
     <div class="interest-card reveal">
-
       <div class="interest-icon">◎</div>
-
       <h3>Digital Marketing</h3>
-
       <p>
         Exploring marketing strategies, campaign
         performance, customer engagement, advertising
         metrics and digital growth.
       </p>
-
     </div>
 
-
     <div class="interest-card reveal">
-
       <div class="interest-icon">▤</div>
-
       <h3>Data Analysis</h3>
-
       <p>
         Turning raw information into meaningful insights
         through structured analysis, visualisation
         and clear communication.
       </p>
-
     </div>
 
-
     <div class="interest-card reveal">
-
       <div class="interest-icon">✳</div>
-
       <h3>Business Strategy</h3>
-
       <p>
         Understanding how businesses plan, manage resources,
         improve operations, solve challenges and create
         long-term value.
       </p>
-
     </div>
 
   </div>
 
 </section>
-
 
 <!-- MY APPROACH -->
 
@@ -1303,79 +1179,54 @@ footer {
 
   <div class="container">
 
-    <div class="section-label reveal">
-      04 / HOW I THINK
-    </div>
+    <div class="section-label reveal">04 / HOW I THINK</div>
 
     <h2 class="section-title reveal">
-      Turning information
-      into <span>understanding.</span>
+      Turning information into <span>understanding.</span>
     </h2>
 
     <p class="section-description reveal">
-
       I believe good work is not just about collecting
       information. It is about understanding it, finding
       meaning and communicating the result clearly.
-
     </p>
-
 
     <div class="approach-grid">
 
       <div class="approach-card reveal">
-
         <span>STEP 01</span>
-
         <h3>Question</h3>
-
         <p>
           Start with curiosity. Understand the problem
           and identify what needs to be explored.
         </p>
-
       </div>
 
-
       <div class="approach-card reveal">
-
         <span>STEP 02</span>
-
         <h3>Research</h3>
-
         <p>
           Gather relevant information, learn the concepts
           and understand the important details.
         </p>
-
       </div>
 
-
       <div class="approach-card reveal">
-
         <span>STEP 03</span>
-
         <h3>Analyse</h3>
-
         <p>
           Study the information, identify patterns
           and connect different pieces of knowledge.
         </p>
-
       </div>
 
-
       <div class="approach-card reveal">
-
         <span>STEP 04</span>
-
         <h3>Create</h3>
-
         <p>
           Turn the understanding into a project,
           tool or solution that communicates value.
         </p>
-
       </div>
 
     </div>
@@ -1383,189 +1234,150 @@ footer {
   </div>
 
 </section>
-
 
 <!-- FEATURED PROJECTS -->
 
 <section class="section container" id="projects">
 
-  <div class="section-label reveal">
-    05 / SELECTED WORK
-  </div>
+  <div class="section-label reveal">05 / SELECTED WORK</div>
 
   <h2 class="section-title reveal">
-    Ideas turned into
-    <span>projects.</span>
+    Ideas turned into <span>projects.</span>
   </h2>
 
   <p class="section-description reveal">
-
     I use projects to explore practical applications of
     finance, business and technology. Each project represents
     an opportunity to learn something new and develop a
     better understanding of real-world challenges.
-
   </p>
-
 
   <div class="project-grid">
 
-
     <a href="projects/stockwise.html" class="project-card reveal">
-
       <div class="project-top">
         <span class="project-number">PROJECT / 01</span>
         <span class="project-arrow">↗</span>
       </div>
-
       <h3>Stockwise</h3>
-
       <p>
         An inventory management concept focused on stock
         tracking, demand forecasting and smarter purchasing
         decisions for businesses.
       </p>
-
       <span class="project-link">EXPLORE PROJECT ↗</span>
-
     </a>
 
-
     <a href="projects/leadloop.html" class="project-card reveal">
-
       <div class="project-top">
         <span class="project-number">PROJECT / 02</span>
         <span class="project-arrow">↗</span>
       </div>
-
       <h3>Leadloop</h3>
-
       <p>
         A lead management concept designed to organise
         customer enquiries, manage follow-ups and understand
         the sales conversion process.
       </p>
-
       <span class="project-link">EXPLORE PROJECT ↗</span>
-
     </a>
 
-
     <a href="projects/marginmap.html" class="project-card reveal">
-
       <div class="project-top">
         <span class="project-number">PROJECT / 03</span>
         <span class="project-arrow">↗</span>
       </div>
-
       <h3>MarginMap</h3>
-
       <p>
         A business pricing and profitability tool exploring
         contribution margins, fixed costs, variable costs
         and break-even analysis.
       </p>
-
       <span class="project-link">EXPLORE PROJECT ↗</span>
-
     </a>
 
-
     <a href="projects/campaignsignal.html" class="project-card reveal">
-
       <div class="project-top">
         <span class="project-number">PROJECT / 04</span>
         <span class="project-arrow">↗</span>
       </div>
-
       <h3>Campaign Signal</h3>
-
       <p>
         A digital marketing analysis concept that compares
         campaign spending, leads, customer acquisition
         and advertising performance.
       </p>
-
       <span class="project-link">EXPLORE PROJECT ↗</span>
-
     </a>
 
-
     <a href="projects/opsminute.html" class="project-card reveal">
-
       <div class="project-top">
         <span class="project-number">PROJECT / 05</span>
         <span class="project-arrow">↗</span>
       </div>
-
       <h3>Opsminute</h3>
-
       <p>
         A daily operations and task coordination concept
         designed to improve team organisation, task tracking
         and business handovers.
       </p>
-
       <span class="project-link">EXPLORE PROJECT ↗</span>
-
     </a>
 
-
     <a href="projects/break-even.html" class="project-card reveal">
-
       <div class="project-top">
         <span class="project-number">PROJECT / 06</span>
         <span class="project-arrow">↗</span>
       </div>
-
       <h3>Break-even Calculator</h3>
-
       <p>
         An interactive financial tool that calculates
         break-even quantity, revenue and estimated profit
         using basic business cost information.
       </p>
-
       <span class="project-link">EXPLORE PROJECT ↗</span>
-
     </a>
-
 
   </div>
 
-
   <div style="text-align:center;margin-top:45px;" class="reveal">
-
     <a href="lab.html" class="btn btn-dark">
       VIEW ALL PROJECTS ↗
     </a>
-
   </div>
 
 </section>
 
-
-<!-- FINAL MESSAGE -->
+<!-- CONTACT SECTION -->
 
 <section class="final-message" id="contact">
 
+  <div class="contact-label">
+    06 / GET IN TOUCH
+  </div>
+
   <h2>
-    Curious about what
-    I'm building next?
+    Let's connect and create something
+    <span>meaningful.</span>
   </h2>
 
   <p>
-    This is only the beginning. I'm continuously exploring
-    new ideas, learning new concepts and working on projects
-    that connect creativity with practical thinking.
+    Have a question, an interesting idea or simply want to connect?
+    I'd love to hear from you. Feel free to reach out through email.
   </p>
 
-  <a href="lab.html">
-    EXPLORE RONAK STUDIO ↗
+  <a
+    class="contact-email"
+    href="mailto:ronak.mak.36@gmail.com?subject=Hello%20Ronak"
+  >
+    ✉ SEND ME AN EMAIL ↗
   </a>
 
-</section>
+  <span class="contact-address">
+    ronak.mak.36@gmail.com
+  </span>
 
+</section>
 
 <!-- FOOTER -->
 
@@ -1574,7 +1386,6 @@ footer {
   <div class="footer-top">
 
     <div>
-
       <div class="footer-logo">
         RONAK / STUDIO
       </div>
@@ -1582,9 +1393,7 @@ footer {
       <div class="footer-tagline">
         MAKE THE COMPLICATED WORK BETTER.
       </div>
-
     </div>
-
 
     <div class="footer-links">
 
@@ -1592,22 +1401,18 @@ footer {
       <a href="#about">About</a>
       <a href="lab.html">Projects</a>
       <a href="#contact">Contact</a>
+      <a href="mailto:ronak.mak.36@gmail.com">Email ↗</a>
 
     </div>
 
   </div>
 
-
   <div class="footer-bottom">
-
     <span>© 2026 RONAK STUDIO</span>
-
     <span>BUILT WITH CURIOSITY & CREATIVITY.</span>
-
   </div>
 
 </footer>
-
 
 <script>
 
@@ -1616,13 +1421,10 @@ footer {
 window.addEventListener("load",function(){
 
   setTimeout(function(){
-
     document.getElementById("loader").classList.add("hide");
-
   },500);
 
 });
-
 
 /* NAVBAR */
 
@@ -1631,17 +1433,12 @@ window.addEventListener("scroll",function(){
   const nav=document.getElementById("navbar");
 
   if(window.scrollY>30){
-
     nav.classList.add("scrolled");
-
   } else {
-
     nav.classList.remove("scrolled");
-
   }
 
 });
-
 
 /* SCROLL REVEAL */
 
@@ -1650,22 +1447,16 @@ const observer=new IntersectionObserver(function(entries){
   entries.forEach(function(entry){
 
     if(entry.isIntersecting){
-
       entry.target.classList.add("active");
-
       observer.unobserve(entry.target);
-
     }
 
   });
 
 },{threshold:0.12});
 
-
 document.querySelectorAll(".reveal").forEach(function(el){
-
   observer.observe(el);
-
 });
 
 </script>
