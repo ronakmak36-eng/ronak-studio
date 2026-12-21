@@ -1,1 +1,1275 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leadloop — Ronak Studio</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><style>.case-hero{padding:95px 0 75px}.case-hero h1{font-size:clamp(52px,8vw,95px);margin:28px 0 18px}.case-sub{font:500 23px/1.45 Manrope;max-width:700px;color:#555a4e}.case-panel{background:#dfe4d4;padding:50px;margin:45px 0 80px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between}.case-panel strong{font:800 clamp(34px,5vw,60px)/1 Manrope;letter-spacing:-.07em;max-width:650px}.case-panel small{font:10px "DM Mono";letter-spacing:.1em}.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px 80px;padding-bottom:100px}.case-block{border-top:1px solid var(--line);padding-top:18px}.case-block h2{font:700 25px Manrope;letter-spacing:-.04em;margin:20px 0 12px}.case-block p{font-size:14px;line-height:1.8;color:#64695e}.case-block ul{padding-left:18px;color:#64695e;font-size:13px;line-height:2}.backlink{font:10px "DM Mono";letter-spacing:.08em}@media(max-width:700px){.case-panel{padding:25px;min-height:230px}.case-grid{grid-template-columns:1fr;gap:28px}}</style></head><body><header class="nav wrap"><a class="brand" href="../index.html"><span class="brand-mark">R.</span><span>RONAK<span class="brand-dot">/</span>STUDIO</span></a><nav><a href="../index.html#work">Selected work</a><a href="../index.html#approach">Approach</a><a class="nav-cta" href="../index.html#contact">Let's talk ↗</a></nav></header><main class="wrap"><section class="case-hero"><a class="backlink" href="../index.html#work">← BACK TO SELECTED WORK</a><p class="eyebrow" style="margin-top:55px">SOLUTION CONCEPT / LEADLOOP</p><h1>Leadloop<em>.</em></h1><p class="case-sub">A follow-up system for small service teams</p><div class="case-panel"><small>THE OPPORTUNITY / 01</small><strong>Enquiries arrive through calls, social media and website forms. When everything lives in separate inboxes, good leads get forgotten. Leadloop brings the next action into one simple view.</strong><small>RONAK STUDIO — PRACTICAL BUSINESS SYSTEMS</small></div></section><section class="case-grid"><div class="case-block"><span class="section-kicker">01 / THE PROBLEM</span><h2>What gets in the way?</h2><p>Enquiries arrive through calls, social media and website forms. When everything lives in separate inboxes, good leads get forgotten. Leadloop brings the next action into one simple view.</p></div><div class="case-block"><span class="section-kicker">02 / THE APPROACH</span><h2>A practical response.</h2><p>A compact lead pipeline with lead source, service interest, owner, follow-up date, status and a daily overdue list.</p></div><div class="case-block"><span class="section-kicker">03 / HOW IT HELPS</span><h2>Designed around real work.</h2><p>A team member can see who needs a reply today, which prospects are waiting for a quote and which enquiries have converted.</p></div><div class="case-block"><span class="section-kicker">04 / CORE FEATURES</span><h2>What the concept includes.</h2><ul><li>Lead capture</li><li>Follow-up reminders</li><li>Pipeline stages</li><li>Source tracking</li></ul></div><div class="case-block"><span class="section-kicker">05 / HOW TO VALIDATE</span><h2>Start small. Measure honestly.</h2><p>A pilot would map the team's current enquiry journey, then track response time and lead-to-booking conversion for a defined period.</p></div><div class="case-block"><span class="section-kicker">06 / LET'S EXPLORE</span><h2>Could this help your team?</h2><p>If this is a problem your business faces, let's talk through the workflow and define a useful first version.</p><a class="arrow-link" href="mailto:ronak.mak.36@gmail.com?subject=Let's%20discuss%20Leadloop">Discuss this project ↗</a></div></section></main><footer class="footer wrap"><span>© 2026 RONAK</span><a href="../index.html">RONAK / STUDIO</a><a href="../index.html#contact">START A CONVERSATION ↗</a></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Leadloop | Ronak Studio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --dark:#20231f;
+  --cream:#f5f4ed;
+  --lime:#c5ed65;
+  --green:#829d3b;
+  --muted:#77796f;
+  --line:#deded3;
+  --panel:#eaeae0;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  background:var(--cream);
+  color:var(--dark);
+  font-family:'DM Sans',sans-serif;
+}
+
+nav {
+  padding:22px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+}
+
+.logo {
+  font-weight:800;
+  letter-spacing:2px;
+  font-size:15px;
+}
+
+nav a {
+  color:var(--dark);
+  text-decoration:none;
+  margin-left:25px;
+  font-size:13px;
+  font-weight:600;
+}
+
+nav a:hover {
+  color:var(--green);
+}
+
+.container {
+  max-width:1100px;
+  margin:auto;
+  padding:75px 25px;
+}
+
+.label {
+  color:var(--green);
+  font-family:'DM Mono',monospace;
+  letter-spacing:2px;
+  font-size:11px;
+  margin-bottom:22px;
+}
+
+h1 {
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(45px,7vw,80px);
+  letter-spacing:-4px;
+  line-height:1.05;
+  margin-bottom:22px;
+}
+
+h1 span {
+  color:var(--green);
+}
+
+.subtitle {
+  color:var(--muted);
+  line-height:1.9;
+  max-width:650px;
+  font-size:15px;
+  margin-bottom:35px;
+}
+
+.meta {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:60px;
+}
+
+.tag {
+  padding:10px 15px;
+  border:1px solid var(--line);
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.section {
+  margin-top:85px;
+}
+
+.section-label {
+  color:var(--green);
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:15px;
+}
+
+.section h2 {
+  font-family:'Manrope',sans-serif;
+  font-size:32px;
+  letter-spacing:-1.5px;
+  margin-bottom:18px;
+}
+
+.section-intro {
+  color:var(--muted);
+  line-height:1.9;
+  max-width:680px;
+  font-size:14px;
+  margin-bottom:30px;
+}
+
+/* HERO */
+
+.hero-box {
+  background:#dfe4d4;
+  padding:45px;
+  margin-bottom:60px;
+  min-height:270px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.hero-box small {
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.hero-box strong {
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(27px,4vw,46px);
+  letter-spacing:-2px;
+  line-height:1.25;
+  max-width:800px;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+  background:var(--dark);
+  color:white;
+  padding:32px;
+}
+
+.dashboard-head {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.dashboard-head h3 {
+  font-family:'Manrope',sans-serif;
+  font-size:21px;
+}
+
+.sample {
+  color:var(--lime);
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  border:1px solid #596148;
+  padding:8px 12px;
+}
+
+.kpi-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.kpi {
+  background:#2b3027;
+  padding:20px;
+  border:1px solid #3c4236;
+}
+
+.kpi small {
+  display:block;
+  color:#b8bcae;
+  font-size:10px;
+  margin-bottom:14px;
+}
+
+.kpi strong {
+  font-family:'Manrope',sans-serif;
+  font-size:27px;
+  color:var(--lime);
+}
+
+.kpi p {
+  color:#a5aa9b;
+  font-size:10px;
+  margin-top:9px;
+}
+
+/* TABLE */
+
+.table-wrap {
+  overflow-x:auto;
+  margin-top:30px;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:650px;
+}
+
+th {
+  text-align:left;
+  color:var(--lime);
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  font-weight:400;
+  padding:15px 12px;
+  border-bottom:1px solid #4a5043;
+}
+
+td {
+  padding:17px 12px;
+  font-size:12px;
+  color:#e0e2d9;
+  border-bottom:1px solid #3d4238;
+}
+
+.status {
+  color:var(--lime);
+  font-weight:700;
+}
+
+.overdue {
+  color:#e9bd75;
+  font-weight:700;
+}
+
+/* PIPELINE */
+
+.pipeline {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.stage {
+  background:var(--panel);
+  padding:20px;
+  border-top:3px solid var(--green);
+}
+
+.stage small {
+  font-family:'DM Mono',monospace;
+  color:var(--green);
+  font-size:10px;
+}
+
+.stage h3 {
+  font-size:15px;
+  margin:15px 0 8px;
+}
+
+.stage strong {
+  font-family:'Manrope',sans-serif;
+  font-size:27px;
+}
+
+.stage p {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:8px;
+}
+
+/* CARDS */
+
+.grid-3 {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.card {
+  padding:26px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-5px);
+  border-color:var(--green);
+}
+
+.card-number {
+  color:var(--green);
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  margin-bottom:25px;
+}
+
+.card h3 {
+  font-size:17px;
+  margin-bottom:12px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* WORKFLOW */
+
+.workflow {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.workflow-step {
+  border-top:1px solid var(--green);
+  padding-top:18px;
+}
+
+.workflow-step span {
+  color:var(--green);
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+}
+
+.workflow-step h3 {
+  font-size:16px;
+  margin:15px 0 10px;
+}
+
+.workflow-step p {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+/* INSIGHTS */
+
+.insight-list {
+  display:grid;
+  gap:13px;
+}
+
+.insight {
+  display:flex;
+  gap:20px;
+  padding:23px;
+  background:var(--panel);
+  border:1px solid var(--line);
+}
+
+.insight span {
+  color:var(--green);
+  font-family:'DM Mono',monospace;
+  font-size:18px;
+}
+
+.insight p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.insight strong {
+  color:var(--dark);
+}
+
+/* FORMULA */
+
+.formula-box {
+  background:var(--dark);
+  color:white;
+  padding:35px;
+  margin-top:20px;
+}
+
+.formula-box small {
+  color:var(--lime);
+  font-family:'DM Mono',monospace;
+  letter-spacing:2px;
+}
+
+.formula {
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(19px,3vw,28px);
+  font-weight:800;
+  margin:20px 0;
+  line-height:1.5;
+}
+
+.formula-box p {
+  color:#c4c6bb;
+  font-size:12px;
+  line-height:1.9;
+}
+
+/* EXAMPLE */
+
+.example {
+  padding:30px;
+  background:var(--panel);
+  border-left:4px solid var(--green);
+}
+
+.example p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+}
+
+.example strong {
+  color:var(--dark);
+}
+
+/* FOOTER */
+
+.back {
+  display:inline-block;
+  margin-top:50px;
+  color:var(--dark);
+  text-decoration:none;
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  border-bottom:1px solid var(--green);
+  padding-bottom:7px;
+}
+
+footer {
+  background:var(--dark);
+  color:white;
+  padding:35px 8%;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+footer a {
+  color:white;
+  text-decoration:none;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:.7s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:750px) {
+
+  nav {
+    padding:20px;
+  }
+
+  nav a {
+    margin-left:12px;
+    font-size:11px;
+  }
+
+  .container {
+    padding:50px 20px;
+  }
+
+  h1 {
+    letter-spacing:-2px;
+  }
+
+  .hero-box {
+    padding:25px;
+  }
+
+  .kpi-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .grid-3 {
+    grid-template-columns:1fr;
+  }
+
+  .pipeline {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .workflow {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .dashboard {
+    padding:22px;
+  }
+
+  .section {
+    margin-top:65px;
+  }
+
+  .section h2 {
+    font-size:27px;
+  }
+
+  footer {
+    flex-direction:column;
+    text-align:center;
+  }
+}
+
+@media(max-width:420px) {
+
+  .pipeline {
+    grid-template-columns:1fr;
+  }
+
+  .workflow {
+    grid-template-columns:1fr;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">RONAK / STUDIO</div>
+  <div>
+    <a href="../introduction.html">Home</a>
+    <a href="../lab.html">The Lab</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <div class="label">BUSINESS ANALYTICS / CRM PROJECT 002</div>
+
+  <h1>LEAD<span>LOOP.</span></h1>
+
+  <p class="subtitle">
+    Every enquiry has the potential to become a customer.
+    Leadloop is a lead management concept that helps small
+    businesses organise enquiries, track conversations and
+    make sure important follow-ups are not forgotten.
+  </p>
+
+  <div class="meta">
+    <div class="tag">CRM SYSTEM</div>
+    <div class="tag">SALES MANAGEMENT</div>
+    <div class="tag">LEAD ANALYTICS</div>
+  </div>
+
+  <!-- HERO -->
+
+  <div class="hero-box reveal">
+
+    <small>THE OPPORTUNITY / 01</small>
+
+    <strong>
+      Turn scattered customer enquiries into organised
+      opportunities and meaningful business relationships.
+    </strong>
+
+    <small>RONAK STUDIO — PRACTICAL BUSINESS SYSTEMS</small>
+
+  </div>
+
+  <!-- DASHBOARD -->
+
+  <section class="reveal">
+
+    <div class="section-label">01 / LEAD MANAGEMENT DASHBOARD</div>
+
+    <h2>One place for every opportunity.</h2>
+
+    <p class="section-intro">
+      A sample dashboard showing how a small service business
+      could organise its enquiries, monitor follow-ups and
+      understand its sales pipeline.
+    </p>
+
+    <div class="dashboard">
+
+      <div class="dashboard-head">
+        <h3>Lead Overview</h3>
+        <span class="sample">ILLUSTRATIVE DATA</span>
+      </div>
+
+      <div class="kpi-grid">
+
+        <div class="kpi">
+          <small>TOTAL LEADS</small>
+          <strong>120</strong>
+          <p>Enquiries received</p>
+        </div>
+
+        <div class="kpi">
+          <small>ACTIVE LEADS</small>
+          <strong>78</strong>
+          <p>Currently in pipeline</p>
+        </div>
+
+        <div class="kpi">
+          <small>FOLLOW-UPS DUE</small>
+          <strong>12</strong>
+          <p>Require attention</p>
+        </div>
+
+        <div class="kpi">
+          <small>CONVERTED LEADS</small>
+          <strong>24</strong>
+          <p>Successful bookings</p>
+        </div>
+
+      </div>
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>LEAD</th>
+              <th>SOURCE</th>
+              <th>INTEREST</th>
+              <th>STATUS</th>
+              <th>NEXT ACTION</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>Lead 001</td>
+              <td>Instagram</td>
+              <td>Consultation</td>
+              <td class="status">Qualified</td>
+              <td>Send quotation</td>
+            </tr>
+
+            <tr>
+              <td>Lead 002</td>
+              <td>Website</td>
+              <td>Service Plan</td>
+              <td class="overdue">Follow-up due</td>
+              <td>Call prospect</td>
+            </tr>
+
+            <tr>
+              <td>Lead 003</td>
+              <td>Referral</td>
+              <td>Project Work</td>
+              <td class="status">Converted</td>
+              <td>Onboarding</td>
+            </tr>
+
+            <tr>
+              <td>Lead 004</td>
+              <td>Facebook</td>
+              <td>Consultation</td>
+              <td class="status">New</td>
+              <td>Initial contact</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- OVERVIEW -->
+
+  <section class="section reveal">
+
+    <div class="section-label">02 / PROJECT OVERVIEW</div>
+
+    <h2>What is Leadloop?</h2>
+
+    <p class="section-intro">
+      Leadloop is a customer relationship management concept
+      designed for small businesses and service teams.
+      It provides a structured way to capture enquiries,
+      assign responsibilities and manage the customer journey.
+    </p>
+
+    <div class="grid-3">
+
+      <div class="card">
+        <div class="card-number">01 / CAPTURE</div>
+        <h3>Collect enquiries</h3>
+        <p>
+          Bring enquiries from websites, phone calls,
+          social media and referrals into one organised system.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">02 / TRACK</div>
+        <h3>Manage relationships</h3>
+        <p>
+          Record customer details, service interests,
+          conversation history and follow-up dates.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">03 / CONVERT</div>
+        <h3>Improve conversions</h3>
+        <p>
+          Monitor opportunities through the sales pipeline
+          and identify leads that need attention.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PIPELINE -->
+
+  <section class="section reveal">
+
+    <div class="section-label">03 / SALES PIPELINE</div>
+
+    <h2>Follow every lead through its journey.</h2>
+
+    <p class="section-intro">
+      A sales pipeline helps a team understand where each
+      potential customer stands and what action should happen next.
+    </p>
+
+    <div class="pipeline">
+
+      <div class="stage">
+        <small>STAGE / 01</small>
+        <h3>New Leads</h3>
+        <strong>42</strong>
+        <p>Recently received enquiries</p>
+      </div>
+
+      <div class="stage">
+        <small>STAGE / 02</small>
+        <h3>Contacted</h3>
+        <strong>30</strong>
+        <p>Initial communication completed</p>
+      </div>
+
+      <div class="stage">
+        <small>STAGE / 03</small>
+        <h3>Qualified</h3>
+        <strong>24</strong>
+        <p>Potential customers identified</p>
+      </div>
+
+      <div class="stage">
+        <small>STAGE / 04</small>
+        <h3>Converted</h3>
+        <strong>24</strong>
+        <p>Successful customer conversions</p>
+      </div>
+
+    </div>
+
+    <p class="note" style="color:var(--muted);font-size:11px;margin-top:15px;line-height:1.8">
+      Illustrative pipeline figures. The actual system would track
+      each lead's stage and history individually.
+    </p>
+
+  </section>
+
+  <!-- WORKFLOW -->
+
+  <section class="section reveal">
+
+    <div class="section-label">04 / HOW IT WORKS</div>
+
+    <h2>A simple lead management workflow.</h2>
+
+    <p class="section-intro">
+      Leadloop follows a straightforward process to help
+      businesses manage enquiries from the first interaction
+      to the final customer decision.
+    </p>
+
+    <div class="workflow">
+
+      <div class="workflow-step">
+        <span>STEP 01</span>
+        <h3>Lead capture</h3>
+        <p>
+          Record customer details, contact information
+          and the source of the enquiry.
+        </p>
+      </div>
+
+      <div class="workflow-step">
+        <span>STEP 02</span>
+        <h3>Lead assignment</h3>
+        <p>
+          Assign the enquiry to a responsible team member
+          for communication.
+        </p>
+      </div>
+
+      <div class="workflow-step">
+        <span>STEP 03</span>
+        <h3>Follow-up</h3>
+        <p>
+          Set the next contact date and record
+          the latest conversation.
+        </p>
+      </div>
+
+      <div class="workflow-step">
+        <span>STEP 04</span>
+        <h3>Conversion</h3>
+        <p>
+          Update the lead status when the prospect
+          becomes a paying customer.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FEATURES -->
+
+  <section class="section reveal">
+
+    <div class="section-label">05 / CORE FEATURES</div>
+
+    <h2>What the system includes.</h2>
+
+    <div class="grid-3">
+
+      <div class="card">
+        <div class="card-number">FEATURE / 01</div>
+        <h3>Lead capture</h3>
+        <p>
+          Store customer names, contact details,
+          enquiry dates and service interests.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">FEATURE / 02</div>
+        <h3>Follow-up reminders</h3>
+        <p>
+          Identify upcoming and overdue follow-ups
+          so that enquiries receive timely attention.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">FEATURE / 03</div>
+        <h3>Pipeline management</h3>
+        <p>
+          Track leads across new, contacted,
+          qualified and converted stages.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">FEATURE / 04</div>
+        <h3>Source tracking</h3>
+        <p>
+          Understand whether enquiries originate
+          from social media, referrals or websites.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">FEATURE / 05</div>
+        <h3>Team assignment</h3>
+        <p>
+          Assign responsibility for individual leads
+          and improve team coordination.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">FEATURE / 06</div>
+        <h3>Activity history</h3>
+        <p>
+          Maintain records of calls, messages,
+          meetings and important customer interactions.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- METRICS -->
+
+  <section class="section reveal">
+
+    <div class="section-label">06 / KEY PERFORMANCE INDICATORS</div>
+
+    <h2>Measure the effectiveness of follow-ups.</h2>
+
+    <p class="section-intro">
+      Leadloop can help businesses monitor important sales
+      metrics and understand how efficiently enquiries
+      move through the pipeline.
+    </p>
+
+    <div class="formula-box">
+
+      <small>01 / LEAD CONVERSION RATE</small>
+
+      <div class="formula">
+        (Converted Leads ÷ Total Leads) × 100
+      </div>
+
+      <p>
+        Measures the percentage of enquiries that become customers.
+      </p>
+
+    </div>
+
+    <div class="formula-box">
+
+      <small>02 / COST PER LEAD</small>
+
+      <div class="formula">
+        Marketing Spend ÷ Total Leads
+      </div>
+
+      <p>
+        Shows how much it costs to generate each enquiry.
+      </p>
+
+    </div>
+
+    <div class="formula-box">
+
+      <small>03 / RESPONSE TIME</small>
+
+      <div class="formula">
+        First Response Time − Enquiry Time
+      </div>
+
+      <p>
+        Measures how long the business takes to respond
+        to a new enquiry.
+      </p>
+
+    </div>
+
+    <div class="formula-box">
+
+      <small>04 / FOLLOW-UP COMPLETION RATE</small>
+
+      <div class="formula">
+        Completed Follow-ups ÷ Scheduled Follow-ups × 100
+      </div>
+
+      <p>
+        Measures how consistently the team completes
+        planned customer follow-ups.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- INSIGHTS -->
+
+  <section class="section reveal">
+
+    <div class="section-label">07 / BUSINESS INSIGHTS</div>
+
+    <h2>What can lead data reveal?</h2>
+
+    <div class="insight-list">
+
+      <div class="insight">
+        <span>01</span>
+        <p>
+          <strong>Follow-up delays can create missed opportunities.</strong>
+          Tracking overdue enquiries helps teams identify prospects
+          who may otherwise be forgotten.
+        </p>
+      </div>
+
+      <div class="insight">
+        <span>02</span>
+        <p>
+          <strong>Lead sources reveal marketing effectiveness.</strong>
+          Comparing enquiry sources helps businesses understand
+          which channels generate potential customers.
+        </p>
+      </div>
+
+      <div class="insight">
+        <span>03</span>
+        <p>
+          <strong>Pipeline visibility improves coordination.</strong>
+          Team members can understand the status of each enquiry
+          and identify the next required action.
+        </p>
+      </div>
+
+      <div class="insight">
+        <span>04</span>
+        <p>
+          <strong>Conversion tracking supports better planning.</strong>
+          Monitoring lead-to-customer conversion helps businesses
+          evaluate their sales process.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- EXAMPLE -->
+
+  <section class="section reveal">
+
+    <div class="section-label">08 / PRACTICAL EXAMPLE</div>
+
+    <h2>A small service business scenario.</h2>
+
+    <p class="section-intro">
+      Imagine a digital service agency receiving customer
+      enquiries through Instagram, its website and referrals.
+    </p>
+
+    <div class="example">
+
+      <p>
+        Total enquiries received: <strong>120</strong><br>
+        Leads successfully contacted: <strong>100</strong><br>
+        Qualified leads: <strong>60</strong><br>
+        Converted customers: <strong>24</strong>
+      </p>
+
+      <br>
+
+      <p>
+        <strong>Lead conversion rate:</strong><br>
+        (24 ÷ 120) × 100 = 20%
+      </p>
+
+      <br>
+
+      <p>
+        <strong>Contact rate:</strong><br>
+        (100 ÷ 120) × 100 = 83.33%
+      </p>
+
+      <br>
+
+      <p>
+        <strong>Qualified lead rate:</strong><br>
+        (60 ÷ 120) × 100 = 50%
+      </p>
+
+      <br>
+
+      <p>
+        These figures can help the agency understand
+        how many enquiries are progressing through its sales process.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- BUSINESS VALUE -->
+
+  <section class="section reveal">
+
+    <div class="section-label">09 / BUSINESS VALUE</div>
+
+    <h2>Why Leadloop is useful.</h2>
+
+    <div class="grid-3">
+
+      <div class="card">
+        <div class="card-number">01</div>
+        <h3>Better organisation</h3>
+        <p>
+          Keeps customer enquiries and communication
+          records organised in one place.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">02</div>
+        <h3>Improved accountability</h3>
+        <p>
+          Makes it easier to identify who is responsible
+          for each enquiry and follow-up.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">03</div>
+        <h3>Sales visibility</h3>
+        <p>
+          Helps business owners understand their pipeline
+          and monitor conversion performance.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- VALIDATION -->
+
+  <section class="section reveal">
+
+    <div class="section-label">10 / VALIDATION STRATEGY</div>
+
+    <h2>Start small. Measure honestly.</h2>
+
+    <p class="section-intro">
+      Before implementing Leadloop across an entire business,
+      the concept should be tested with a small team and
+      a clearly defined enquiry workflow.
+    </p>
+
+    <div class="example">
+
+      <p>
+
+        <strong>Step 01 — Understand the current process:</strong>
+        Identify how enquiries are received, recorded and assigned.
+        <br><br>
+
+        <strong>Step 02 — Set up a pilot:</strong>
+        Start with one team and a limited number of enquiries.
+        <br><br>
+
+        <strong>Step 03 — Track follow-ups:</strong>
+        Record response times, scheduled follow-ups and overdue leads.
+        <br><br>
+
+        <strong>Step 04 — Measure conversions:</strong>
+        Compare the number of enquiries with successful bookings.
+        <br><br>
+
+        <strong>Step 05 — Evaluate improvements:</strong>
+        Review whether the workflow improves organisation,
+        response consistency and lead visibility.
+
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- LIMITATIONS -->
+
+  <section class="section reveal">
+
+    <div class="section-label">11 / ASSUMPTIONS & LIMITATIONS</div>
+
+    <h2>Understanding the scope.</h2>
+
+    <p class="section-intro">
+      Leadloop is presented as a solution concept.
+      Its sample dashboard illustrates a possible workflow
+      rather than a fully connected CRM platform.
+    </p>
+
+    <div class="example">
+
+      <p>
+        • Sample lead records are illustrative, not real customer data.<br>
+        • The concept does not currently connect to social media or email platforms.<br>
+        • Follow-up reminders would require a working notification system.<br>
+        • Lead conversion depends on customer interest and service quality.<br>
+        • Customer information would need appropriate access controls and protection.
+      </p>
+
+    </div>
+
+  </section>
+
+  <a href="../lab.html" class="back">← BACK TO THE LAB</a>
+
+</main>
+
+<footer>
+  <span>© 2026 RONAK</span>
+  <span>RONAK / STUDIO</span>
+  <span>MAKE THE COMPLICATED WORK BETTER.</span>
+</footer>
+
+<script>
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+
+  });
+
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
