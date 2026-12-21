@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>The Lab | Ronak Studio</title>
+<title>Projects | Ronak Studio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
 
@@ -16,7 +17,9 @@
   --dark:#20231f;
   --cream:#f5f4ed;
   --lime:#c5ed65;
+  --green:#829d3b;
   --muted:#77796f;
+  --line:#deded5;
 }
 
 * {
@@ -36,6 +39,11 @@ body {
   overflow-x:hidden;
 }
 
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
 /* NAVIGATION */
 
 nav {
@@ -46,8 +54,8 @@ nav {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  border-bottom:1px solid #deded5;
-  background:rgba(245,244,237,.85);
+  border-bottom:1px solid var(--line);
+  background:rgba(245,244,237,.9);
   backdrop-filter:blur(18px);
   transition:.3s;
 }
@@ -59,40 +67,57 @@ nav.scrolled {
 }
 
 .logo {
-  font-size:20px;
+  font-size:19px;
   font-weight:800;
   letter-spacing:2px;
 }
 
-nav a {
-  text-decoration:none;
-  color:var(--dark);
-  margin-left:25px;
-  font-size:13px;
+.nav-links {
+  display:flex;
+  gap:28px;
+}
+
+.nav-links a {
+  font-size:12px;
+  font-weight:600;
   position:relative;
 }
 
-nav a::after {
+.nav-links a::after {
   content:"";
   position:absolute;
   bottom:-6px;
   left:0;
-  height:2px;
   width:0;
-  background:#829d3b;
+  height:2px;
+  background:var(--green);
   transition:.3s;
 }
 
-nav a:hover::after {
+.nav-links a:hover::after {
   width:100%;
 }
 
 /* CONTAINER */
 
 .container {
-  max-width:1150px;
+  max-width:1200px;
   margin:auto;
-  padding:90px 30px;
+  padding-left:35px;
+  padding-right:35px;
+}
+
+.section {
+  padding-top:100px;
+  padding-bottom:100px;
+}
+
+.label {
+  color:var(--green);
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  letter-spacing:3px;
+  margin-bottom:25px;
 }
 
 /* HERO */
@@ -100,12 +125,14 @@ nav a:hover::after {
 .hero {
   position:relative;
   overflow:hidden;
+  padding-top:110px;
+  padding-bottom:100px;
 }
 
 .aurora {
   position:absolute;
-  width:400px;
-  height:400px;
+  width:450px;
+  height:450px;
   border-radius:50%;
   background:rgba(197,237,101,.25);
   filter:blur(110px);
@@ -116,250 +143,427 @@ nav a:hover::after {
 }
 
 @keyframes aurora {
-  from {
-    transform:translate(0,0);
-  }
-  to {
-    transform:translate(-120px,100px);
-  }
+  from {transform:translate(0,0);}
+  to {transform:translate(-120px,100px);}
 }
 
-.label {
-  color:#829d3b;
-  font-size:12px;
-  letter-spacing:3px;
-  font-weight:bold;
-  margin-bottom:25px;
-  animation:fadeUp .8s both;
+.hero-content {
+  max-width:850px;
 }
 
-h1 {
-  font-size:clamp(55px,9vw,110px);
-  letter-spacing:-6px;
+.hero h1 {
+  font-size:clamp(60px,9vw,115px);
+  letter-spacing:-7px;
   line-height:1;
-  margin-bottom:30px;
-  animation:fadeUp .9s .2s both;
+  margin-bottom:35px;
+  animation:fadeUp .9s .1s both;
 }
 
-h1 span {
-  color:#829d3b;
+.hero h1 span {
+  color:var(--green);
+  font-family:'Playfair Display',serif;
+  font-style:italic;
 }
 
-.intro {
-  max-width:620px;
-  font-size:17px;
-  line-height:1.9;
+.hero-description {
+  max-width:700px;
+  font-size:16px;
+  line-height:2;
   color:#686a62;
-  animation:fadeUp .9s .4s both;
+  animation:fadeUp .9s .3s both;
+}
+
+.hero-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-top:35px;
+  animation:fadeUp .9s .5s both;
+}
+
+.btn {
+  padding:16px 24px;
+  font-size:11px;
+  font-weight:700;
+  border:1px solid var(--dark);
+  transition:.3s;
+}
+
+.btn-dark {
+  background:var(--dark);
+  color:white;
+}
+
+.btn-dark:hover {
+  background:var(--green);
+  border-color:var(--green);
+  transform:translateY(-4px);
+}
+
+.btn-outline:hover {
+  background:var(--lime);
+  border-color:var(--lime);
+  transform:translateY(-4px);
 }
 
 /* STATS */
 
 .stats {
-  display:flex;
-  gap:80px;
-  margin:70px 0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
   padding:35px 0;
-  border-top:1px solid #d8d8ce;
-  border-bottom:1px solid #d8d8ce;
 }
 
 .stat {
-  transition:.3s;
+  padding:10px 30px;
+  border-right:1px solid var(--line);
 }
 
-.stat:hover {
-  transform:translateY(-5px);
+.stat:first-child {
+  padding-left:0;
+}
+
+.stat:last-child {
+  border:none;
 }
 
 .stat strong {
   display:block;
-  font-size:36px;
-  margin-bottom:8px;
+  font-size:35px;
   letter-spacing:-2px;
+  margin-bottom:8px;
 }
 
 .stat small {
   color:var(--muted);
+  font-family:'DM Mono',monospace;
+  font-size:10px;
   letter-spacing:1px;
-  font-size:11px;
 }
 
-/* SECTION HEADING */
+/* INTRODUCTION */
 
-.section-heading {
+.intro-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:start;
+}
+
+.section-title {
+  font-size:clamp(35px,5vw,55px);
+  letter-spacing:-2px;
+  line-height:1.15;
+  margin-bottom:25px;
+}
+
+.section-title span {
+  color:var(--green);
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+}
+
+.intro-text p {
+  color:#686a62;
+  font-size:14px;
+  line-height:2;
+  margin-bottom:18px;
+}
+
+.intro-box {
+  background:#e9eadf;
+  padding:40px;
+  border-left:4px solid var(--green);
+}
+
+.intro-box h3 {
+  font-size:22px;
+  margin-bottom:20px;
+}
+
+.intro-box p {
+  color:#686a62;
+  font-size:14px;
+  line-height:1.9;
+  margin-bottom:20px;
+}
+
+.intro-box ul {
+  list-style:none;
+}
+
+.intro-box li {
+  padding:12px 0;
+  border-bottom:1px solid #d6d8ca;
+  font-size:13px;
+}
+
+.intro-box li::before {
+  content:"↗";
+  color:var(--green);
+  margin-right:12px;
+}
+
+/* PROJECT SECTION */
+
+.projects-section {
+  background:#eaeae0;
+}
+
+.projects-heading {
   display:flex;
   justify-content:space-between;
   align-items:end;
-  margin-bottom:30px;
+  gap:25px;
+  margin-bottom:45px;
 }
 
-h2 {
-  font-size:32px;
-  letter-spacing:-1px;
-}
-
-.section-heading p {
+.projects-heading p {
   color:var(--muted);
   font-size:13px;
 }
 
 /* PROJECT GRID */
 
-.grid {
+.project-grid {
   display:grid;
   grid-template-columns:repeat(2,1fr);
   gap:22px;
 }
 
-/* SPOTLIGHT CARDS */
-
-.card {
+.project-card {
   position:relative;
   overflow:hidden;
   isolation:isolate;
-  background:#eaeae0;
+  background:var(--cream);
   padding:35px;
-  min-height:290px;
-  border:1px solid #deded2;
+  min-height:365px;
+  border:1px solid #deded5;
   display:flex;
   flex-direction:column;
-  transition:transform .4s ease,
-             border-color .4s ease,
-             box-shadow .4s ease;
+  transition:transform .4s,border-color .4s,box-shadow .4s;
   --mouse-x:50%;
   --mouse-y:50%;
 }
 
-.card::before {
+.project-card::before {
   content:"";
   position:absolute;
   inset:0;
   background:radial-gradient(
     350px circle at var(--mouse-x) var(--mouse-y),
-    rgba(197,237,101,.28),
+    rgba(197,237,101,.3),
     transparent 65%
   );
   opacity:0;
-  transition:opacity .3s;
+  transition:.3s;
   z-index:-1;
   pointer-events:none;
 }
 
-.card:hover::before {
+.project-card:hover::before {
   opacity:1;
 }
 
-.card:hover {
+.project-card:hover {
   transform:translateY(-8px);
   border-color:#b8d66a;
   box-shadow:0 18px 40px rgba(32,35,31,.08);
 }
 
-/* CARD CONTENT */
-
-.number {
-  color:#829d3b;
-  font-size:12px;
-  letter-spacing:2px;
+.project-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
   margin-bottom:35px;
 }
 
-.category {
+.number {
+  font-family:'DM Mono',monospace;
+  color:var(--green);
   font-size:11px;
-  color:#829d3b;
-  letter-spacing:2px;
-  font-weight:bold;
-  margin-bottom:12px;
+  letter-spacing:1px;
 }
 
-.card h3 {
-  font-size:26px;
-  margin-bottom:14px;
-  transition:transform .3s;
-}
-
-.card:hover h3 {
-  transform:translateX(5px);
-}
-
-.card p {
-  color:#686a62;
-  font-size:14px;
-  line-height:1.8;
-  flex-grow:1;
-}
-
-/* BUTTON */
-
-.card a {
-  display:inline-block;
-  margin-top:25px;
-  color:var(--dark);
-  text-decoration:none;
-  font-size:12px;
-  font-weight:bold;
-  border-bottom:1px solid #829d3b;
-  padding-bottom:7px;
-  width:max-content;
+.arrow {
+  font-size:25px;
   transition:.3s;
 }
 
-.card a:hover {
-  color:#829d3b;
+.project-card:hover .arrow {
+  transform:translate(5px,-5px);
+}
+
+.category {
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  color:var(--green);
+  letter-spacing:2px;
+  margin-bottom:13px;
+}
+
+.project-card h3 {
+  font-size:28px;
+  margin-bottom:15px;
+  letter-spacing:-1px;
+  transition:.3s;
+}
+
+.project-card:hover h3 {
+  transform:translateX(5px);
+}
+
+.project-card p {
+  color:#686a62;
+  font-size:13px;
+  line-height:1.9;
+  margin-bottom:25px;
+}
+
+.features {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:auto;
+  margin-bottom:25px;
+}
+
+.features span {
+  padding:8px 11px;
+  border:1px solid #d8d9ce;
+  font-size:10px;
+  color:#64665e;
+}
+
+.project-link {
+  font-size:11px;
+  font-weight:800;
+  width:max-content;
+  padding-bottom:6px;
+  border-bottom:1px solid var(--green);
+  transition:.3s;
+}
+
+.project-link:hover {
+  color:var(--green);
   padding-left:5px;
 }
 
-/* SCROLL REVEAL */
+/* PROCESS */
 
-.reveal {
-  opacity:0;
-  transform:translateY(35px);
-  transition:opacity .7s ease,transform .7s ease;
+.process-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+  margin-top:45px;
 }
 
-.reveal.active {
-  opacity:1;
-  transform:translateY(0);
+.process-card {
+  padding:25px 20px;
+  border-top:1px solid var(--line);
+  transition:.3s;
+}
+
+.process-card:hover {
+  border-color:var(--green);
+  transform:translateY(-5px);
+}
+
+.process-card span {
+  font-family:'DM Mono',monospace;
+  color:var(--green);
+  font-size:11px;
+}
+
+.process-card h3 {
+  font-size:19px;
+  margin:22px 0 12px;
+}
+
+.process-card p {
+  font-size:12px;
+  line-height:1.9;
+  color:#686a62;
 }
 
 /* NOTE */
 
 .note {
-  margin-top:85px;
   background:var(--dark);
   color:white;
-  padding:55px;
+  padding:65px;
   position:relative;
   overflow:hidden;
-  transition:transform .4s;
 }
 
 .note::after {
   content:"";
   position:absolute;
-  width:220px;
-  height:220px;
+  width:250px;
+  height:250px;
   border-radius:50%;
   background:rgba(197,237,101,.13);
-  filter:blur(65px);
-  right:-40px;
+  filter:blur(70px);
+  right:-50px;
   top:-60px;
 }
 
 .note h2 {
   color:var(--lime);
-  margin-bottom:15px;
+  font-size:35px;
+  margin-bottom:20px;
   position:relative;
   z-index:1;
 }
 
 .note p {
+  max-width:700px;
   color:#c7c9bd;
-  line-height:1.9;
-  max-width:650px;
+  font-size:14px;
+  line-height:2;
   position:relative;
   z-index:1;
+}
+
+/* CTA */
+
+.cta {
+  text-align:center;
+  padding:100px 25px;
+  background:var(--lime);
+}
+
+.cta h2 {
+  font-size:clamp(35px,5vw,55px);
+  letter-spacing:-2px;
+  max-width:750px;
+  margin:0 auto 20px;
+}
+
+.cta p {
+  max-width:550px;
+  margin:auto;
+  font-size:14px;
+  line-height:1.9;
+  color:#454c35;
+}
+
+.cta a {
+  display:inline-block;
+  margin-top:30px;
+  background:var(--dark);
+  color:white;
+  padding:16px 25px;
+  font-size:11px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.cta a:hover {
+  transform:translateY(-5px);
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
 }
 
 /* FOOTER */
@@ -367,24 +571,77 @@ h2 {
 footer {
   background:var(--dark);
   color:white;
-  padding:35px;
-  text-align:center;
-  font-size:11px;
+  padding:45px 8% 25px;
+}
+
+.footer-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+  flex-wrap:wrap;
+  padding-bottom:30px;
+  border-bottom:1px solid #454940;
+}
+
+.footer-logo {
+  font-size:20px;
+  font-weight:800;
   letter-spacing:2px;
 }
 
-footer span {
+.footer-tagline {
+  margin-top:10px;
+  color:var(--lime);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.footer-links {
+  display:flex;
+  gap:25px;
+}
+
+.footer-links a {
+  color:#c4c5bd;
+  font-size:12px;
+}
+
+.footer-links a:hover {
   color:var(--lime);
 }
 
-/* ANIMATION */
+.footer-bottom {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  padding-top:25px;
+  color:#9fa197;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+/* REVEAL */
+
+.reveal {
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.active {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ANIMATIONS */
 
 @keyframes fadeUp {
   from {
     opacity:0;
     transform:translateY(30px);
   }
-
   to {
     opacity:1;
     transform:translateY(0);
@@ -393,54 +650,118 @@ footer span {
 
 /* RESPONSIVE */
 
-@media(max-width:700px) {
+@media(max-width:850px) {
 
-  nav {
-    padding:20px;
+  .intro-grid {
+    gap:35px;
   }
 
-  nav a {
-    margin-left:10px;
-    font-size:11px;
+  .process-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+@media(max-width:650px) {
+
+  nav {
+    padding:18px 20px;
+    flex-wrap:wrap;
+    gap:15px;
+  }
+
+  .logo {
+    font-size:16px;
+  }
+
+  .nav-links {
+    gap:13px;
+  }
+
+  .nav-links a {
+    font-size:10px;
   }
 
   .container {
-    padding:60px 22px;
+    padding-left:22px;
+    padding-right:22px;
   }
 
-  h1 {
-    letter-spacing:-3px;
+  .section {
+    padding-top:70px;
+    padding-bottom:70px;
   }
 
-  .grid {
-    grid-template-columns:1fr;
+  .hero {
+    padding-top:75px;
+    padding-bottom:70px;
+  }
+
+  .hero h1 {
+    letter-spacing:-4px;
+  }
+
+  .hero-description {
+    font-size:14px;
   }
 
   .stats {
-    gap:30px;
-    flex-wrap:wrap;
+    grid-template-columns:1fr;
   }
 
-  .section-heading {
+  .stat {
+    padding:18px 0;
+    border-right:none;
+    border-bottom:1px solid var(--line);
+  }
+
+  .stat:last-child {
+    border:none;
+  }
+
+  .intro-grid {
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+
+  .projects-heading {
     display:block;
   }
 
-  .section-heading p {
+  .projects-heading p {
     margin-top:10px;
   }
 
-  .card {
+  .project-grid {
+    grid-template-columns:1fr;
+  }
+
+  .project-card {
     padding:28px;
-    min-height:270px;
+    min-height:350px;
+  }
+
+  .process-grid {
+    grid-template-columns:1fr 1fr;
   }
 
   .note {
-    padding:35px 25px;
+    padding:40px 25px;
+  }
+
+  .footer-top {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .footer-links {
+    flex-wrap:wrap;
   }
 
 }
 
 @media(prefers-reduced-motion:reduce) {
+
   *,
   *::before,
   *::after {
@@ -453,6 +774,7 @@ footer span {
     opacity:1;
     transform:none;
   }
+
 }
 
 </style>
@@ -464,43 +786,78 @@ footer span {
 
 <nav id="navbar">
 
-  <div class="logo">RONAK / STUDIO</div>
+  <a href="introduction.html" class="logo">
+    RONAK / STUDIO
+  </a>
 
-  <div>
+  <div class="nav-links">
     <a href="introduction.html">Home</a>
-    <a href="introduction.html">About</a>
+    <a href="introduction.html#about">About</a>
     <a href="lab.html">Projects</a>
     <a href="introduction.html#contact">Contact</a>
   </div>
 
 </nav>
 
-<main class="container">
 
-  <!-- HERO -->
+<!-- HERO -->
 
-  <section class="hero">
+<main>
 
-    <div class="aurora"></div>
+<section class="hero container">
+
+  <div class="aurora"></div>
+
+  <div class="hero-content">
 
     <div class="label">
-      RONAK / STUDIO — EXPERIMENTAL SPACE
+      RONAK / STUDIO — PROJECT COLLECTION
     </div>
 
-    <h1>THE <span>LAB.</span></h1>
+    <h1>
+      IDEAS INTO<br>
+      <span>ACTION.</span>
+    </h1>
 
-    <p class="intro">
-      A collection of experiments, analytical projects and
-      practical business solutions. This is where finance,
-      technology, marketing and creativity come together
-      to solve real-world problems.
+    <p class="hero-description">
+
+      Welcome to my project collection — a space where I
+      explore the connection between finance, business,
+      analytics, marketing and technology.
+
+      Each project starts with a practical question or
+      business challenge. Through research, analysis and
+      experimentation, I explore how information can be
+      transformed into useful tools and meaningful insights.
+
+      These projects represent my learning process,
+      my curiosity and my interest in solving problems
+      through structured thinking.
+
     </p>
 
-  </section>
+    <div class="hero-buttons">
 
-  <!-- STATS -->
+      <a href="#projects" class="btn btn-dark">
+        EXPLORE PROJECTS ↓
+      </a>
 
-  <section class="stats reveal">
+      <a href="introduction.html" class="btn btn-outline">
+        ABOUT ME ↗
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section class="container">
+
+  <div class="stats reveal">
 
     <div class="stat">
       <strong>06</strong>
@@ -508,8 +865,8 @@ footer span {
     </div>
 
     <div class="stat">
-      <strong>04</strong>
-      <small>EXPLORATION AREAS</small>
+      <strong>05</strong>
+      <small>KEY BUSINESS AREAS</small>
     </div>
 
     <div class="stat">
@@ -517,109 +874,501 @@ footer span {
       <small>IDEAS TO EXPLORE</small>
     </div>
 
-  </section>
+  </div>
 
-  <!-- PROJECTS -->
+</section>
 
-  <div class="section-heading reveal">
 
-    <h2>Selected experiments.</h2>
+<!-- PROJECT INTRODUCTION -->
 
-    <p>Ideas built around practical problems.</p>
+<section class="section container">
+
+  <div class="intro-grid">
+
+    <div class="intro-text reveal">
+
+      <div class="label">
+        01 / THE THINKING
+      </div>
+
+      <h2 class="section-title">
+        Every project begins with a
+        <span>question.</span>
+      </h2>
+
+      <p>
+        How can a business understand its inventory better?
+        How can marketing campaigns be evaluated?
+        How can a company understand its profitability?
+      </p>
+
+      <p>
+        These are examples of the questions that inspire
+        the projects in this collection.
+      </p>
+
+      <p>
+        I believe that understanding a problem is the first
+        step towards finding a useful solution. That's why
+        my projects focus on breaking larger business
+        challenges into smaller, understandable parts.
+      </p>
+
+    </div>
+
+
+    <div class="intro-box reveal">
+
+      <h3>What you'll find here.</h3>
+
+      <p>
+        A collection of practical project concepts that
+        combine business understanding with analytical thinking.
+      </p>
+
+      <ul>
+        <li>Financial analysis and planning</li>
+        <li>Business performance and profitability</li>
+        <li>Marketing and customer insights</li>
+        <li>Inventory and operations management</li>
+        <li>Interactive business calculation tools</li>
+      </ul>
+
+    </div>
 
   </div>
 
-  <section class="grid">
+</section>
 
-    <article class="card reveal">
-      <div class="number">01 / FINANCE</div>
-      <div class="category">FINANCIAL ANALYSIS</div>
-      <h3>Stockwise</h3>
+
+<!-- PROJECTS -->
+
+<section class="section projects-section" id="projects">
+
+  <div class="container">
+
+    <div class="label reveal">
+      02 / PROJECT COLLECTION
+    </div>
+
+    <div class="projects-heading reveal">
+
+      <h2 class="section-title">
+        Selected <span>projects.</span>
+      </h2>
+
       <p>
-        Explore retail inventory, stock visibility and
-        demand planning through a business-focused concept.
+        Six ideas. Different challenges. One goal: better understanding.
       </p>
-      <a href="projects/stockwise.html">EXPLORE PROJECT ↗</a>
-    </article>
 
-    <article class="card reveal">
-      <div class="number">02 / MARKETING</div>
-      <div class="category">LEAD GENERATION</div>
-      <h3>Leadloop</h3>
+    </div>
+
+
+    <div class="project-grid">
+
+
+      <!-- STOCKWISE -->
+
+      <article class="project-card reveal">
+
+        <div class="project-top">
+          <span class="number">PROJECT / 01</span>
+          <span class="arrow">↗</span>
+        </div>
+
+        <div class="category">
+          INVENTORY MANAGEMENT
+        </div>
+
+        <h3>Stockwise</h3>
+
+        <p>
+          A retail inventory management concept focused on
+          stock visibility, demand forecasting and smarter
+          purchasing decisions.
+
+          It explores how businesses can monitor available
+          inventory, identify low-stock products and plan
+          replenishment more effectively.
+        </p>
+
+        <div class="features">
+          <span>Stock Tracking</span>
+          <span>Demand Planning</span>
+          <span>Inventory Analysis</span>
+        </div>
+
+        <a href="projects/stockwise.html" class="project-link">
+          EXPLORE PROJECT ↗
+        </a>
+
+      </article>
+
+
+      <!-- LEADLOOP -->
+
+      <article class="project-card reveal">
+
+        <div class="project-top">
+          <span class="number">PROJECT / 02</span>
+          <span class="arrow">↗</span>
+        </div>
+
+        <div class="category">
+          CUSTOMER & SALES MANAGEMENT
+        </div>
+
+        <h3>Leadloop</h3>
+
+        <p>
+          A lead management concept designed to help small
+          businesses organise enquiries and manage customer
+          relationships.
+
+          It explores lead tracking, follow-up planning,
+          sales pipeline visibility and conversion performance.
+        </p>
+
+        <div class="features">
+          <span>Lead Tracking</span>
+          <span>Follow-ups</span>
+          <span>Sales Pipeline</span>
+        </div>
+
+        <a href="projects/leadloop.html" class="project-link">
+          EXPLORE PROJECT ↗
+        </a>
+
+      </article>
+
+
+      <!-- MARGINMAP -->
+
+      <article class="project-card reveal">
+
+        <div class="project-top">
+          <span class="number">PROJECT / 03</span>
+          <span class="arrow">↗</span>
+        </div>
+
+        <div class="category">
+          BUSINESS FINANCIAL PLANNING
+        </div>
+
+        <h3>MarginMap</h3>
+
+        <p>
+          A pricing and profitability analysis tool that
+          explores the relationship between selling price,
+          variable costs, fixed costs and business profit.
+
+          It helps illustrate how pricing and cost changes
+          influence business performance.
+        </p>
+
+        <div class="features">
+          <span>Profit Analysis</span>
+          <span>Pricing</span>
+          <span>Break-even</span>
+        </div>
+
+        <a href="projects/marginmap.html" class="project-link">
+          EXPLORE PROJECT ↗
+        </a>
+
+      </article>
+
+
+      <!-- CAMPAIGN SIGNAL -->
+
+      <article class="project-card reveal">
+
+        <div class="project-top">
+          <span class="number">PROJECT / 04</span>
+          <span class="arrow">↗</span>
+        </div>
+
+        <div class="category">
+          DIGITAL MARKETING ANALYTICS
+        </div>
+
+        <h3>Campaign Signal</h3>
+
+        <p>
+          A digital marketing analysis concept that examines
+          campaign expenditure, leads, customer acquisition
+          and advertising outcomes.
+
+          It explores how businesses can compare marketing
+          channels and evaluate campaign efficiency.
+        </p>
+
+        <div class="features">
+          <span>Campaign Analysis</span>
+          <span>Lead Metrics</span>
+          <span>ROAS & CPL</span>
+        </div>
+
+        <a href="projects/campaignsignal.html" class="project-link">
+          EXPLORE PROJECT ↗
+        </a>
+
+      </article>
+
+
+      <!-- OPSMINUTE -->
+
+      <article class="project-card reveal">
+
+        <div class="project-top">
+          <span class="number">PROJECT / 05</span>
+          <span class="arrow">↗</span>
+        </div>
+
+        <div class="category">
+          OPERATIONS MANAGEMENT
+        </div>
+
+        <h3>Opsminute</h3>
+
+        <p>
+          A daily operations coordination concept that
+          focuses on task organisation, progress tracking
+          and team handovers.
+
+          It explores how structured workflows can make
+          everyday business operations easier to manage.
+        </p>
+
+        <div class="features">
+          <span>Task Tracking</span>
+          <span>Team Workflow</span>
+          <span>Daily Planning</span>
+        </div>
+
+        <a href="projects/opsminute.html" class="project-link">
+          EXPLORE PROJECT ↗
+        </a>
+
+      </article>
+
+
+      <!-- BREAK EVEN -->
+
+      <article class="project-card reveal">
+
+        <div class="project-top">
+          <span class="number">PROJECT / 06</span>
+          <span class="arrow">↗</span>
+        </div>
+
+        <div class="category">
+          FINANCIAL CALCULATION
+        </div>
+
+        <h3>Break-even Calculator</h3>
+
+        <p>
+          An interactive business calculation tool that
+          estimates the sales quantity and revenue needed
+          to cover total business costs.
+
+          It also helps explore contribution per unit
+          and estimated profit or loss at different sales levels.
+        </p>
+
+        <div class="features">
+          <span>Cost Analysis</span>
+          <span>Break-even Point</span>
+          <span>Profit Estimation</span>
+        </div>
+
+        <a href="projects/break-even.html" class="project-link">
+          EXPLORE TOOL ↗
+        </a>
+
+      </article>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- WORK PROCESS -->
+
+<section class="section container">
+
+  <div class="label reveal">
+    03 / MY PROCESS
+  </div>
+
+  <h2 class="section-title reveal">
+    From a simple idea to a
+    <span>structured solution.</span>
+  </h2>
+
+  <p class="section-description reveal">
+
+    My approach is to understand the problem first,
+    explore the available information and then build
+    something that communicates the solution clearly.
+
+  </p>
+
+
+  <div class="process-grid">
+
+    <div class="process-card reveal">
+
+      <span>STEP 01</span>
+
+      <h3>Identify</h3>
+
       <p>
-        A lead tracking and follow-up concept designed
-        to help small businesses organise potential customers.
+        Understand the business challenge and identify
+        the main question that needs to be answered.
       </p>
-      <a href="projects/leadloop.html">EXPLORE PROJECT ↗</a>
-    </article>
 
-    <article class="card reveal">
-      <div class="number">03 / BUSINESS</div>
-      <div class="category">BUSINESS PLANNING</div>
-      <h3>MarginMap</h3>
+    </div>
+
+
+    <div class="process-card reveal">
+
+      <span>STEP 02</span>
+
+      <h3>Research</h3>
+
       <p>
-        Understand revenue, costs, pricing, profit margins
-        and break-even points for better business decisions.
+        Explore the concepts, information and factors
+        connected with the problem.
       </p>
-      <a href="projects/marginmap.html">EXPLORE PROJECT ↗</a>
-    </article>
 
-    <article class="card reveal">
-      <div class="number">04 / MARKETING</div>
-      <div class="category">CAMPAIGN ANALYTICS</div>
-      <h3>Campaign Signal</h3>
+    </div>
+
+
+    <div class="process-card reveal">
+
+      <span>STEP 03</span>
+
+      <h3>Analyse</h3>
+
       <p>
-        Connect marketing expenditure with leads,
-        campaign performance and business outcomes.
+        Organise information, study relationships
+        and identify useful insights.
       </p>
-      <a href="projects/campaignsignal.html">EXPLORE PROJECT ↗</a>
-    </article>
 
-    <article class="card reveal">
-      <div class="number">05 / OPERATIONS</div>
-      <div class="category">BUSINESS OPERATIONS</div>
-      <h3>Opsminute</h3>
+    </div>
+
+
+    <div class="process-card reveal">
+
+      <span>STEP 04</span>
+
+      <h3>Build</h3>
+
       <p>
-        A daily operations concept for organising tasks,
-        tracking progress and improving team coordination.
+        Turn the learning into a project, tool
+        or structured presentation.
       </p>
-      <a href="projects/opsminute.html">EXPLORE PROJECT ↗</a>
-    </article>
 
-    <article class="card reveal">
-      <div class="number">06 / BUSINESS</div>
-      <div class="category">FINANCIAL PLANNING</div>
-      <h3>Break-even Calculator</h3>
-      <p>
-        Calculate the sales required to cover business costs
-        and understand your expected monthly profitability.
-      </p>
-      <a href="projects/break-even.html">EXPLORE TOOL ↗</a>
-    </article>
+    </div>
 
-  </section>
+  </div>
 
-  <!-- NOTE -->
+</section>
 
-  <section class="note reveal">
 
-    <h2>Curiosity drives the process.</h2>
+<!-- NOTE -->
+
+<section class="container">
+
+  <div class="note reveal">
+
+    <h2>Not just projects. A learning process.</h2>
 
     <p>
-      Every project begins with a question, a problem
-      or an observation. The goal is to explore ideas,
-      understand the numbers and develop practical solutions.
+      Every project in this collection represents an
+      opportunity to explore a new idea, understand
+      a business challenge and apply analytical thinking.
+
+      The aim is not simply to create something that looks
+      good, but to understand the problem behind it and
+      communicate the solution in a meaningful way.
+
+      This collection will continue to grow as I learn,
+      experiment and discover new possibilities.
     </p>
 
-  </section>
+  </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta">
+
+  <h2>
+    Explore. Understand. Create.
+  </h2>
+
+  <p>
+    Want to know more about the person behind these projects?
+    Discover my interests, approach and the ideas that inspire
+    my work.
+  </p>
+
+  <a href="introduction.html">
+    BACK TO MY INTRODUCTION ↗
+  </a>
+
+</section>
 
 </main>
 
+
+<!-- FOOTER -->
+
 <footer>
 
-  RONAK / STUDIO — <span>MAKE THE COMPLICATED WORK BETTER.</span>
+  <div class="footer-top">
+
+    <div>
+
+      <div class="footer-logo">
+        RONAK / STUDIO
+      </div>
+
+      <div class="footer-tagline">
+        MAKE THE COMPLICATED WORK BETTER.
+      </div>
+
+    </div>
+
+    <div class="footer-links">
+
+      <a href="introduction.html">Home</a>
+      <a href="introduction.html#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="introduction.html#contact">Contact</a>
+
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+
+    <span>© 2026 RONAK STUDIO</span>
+
+    <span>BUILT WITH CURIOSITY & CREATIVITY.</span>
+
+  </div>
 
 </footer>
+
 
 <script>
 
@@ -632,6 +1381,7 @@ window.addEventListener("scroll", () => {
   navbar.classList.toggle("scrolled", window.scrollY > 30);
 
 });
+
 
 /* SCROLL REVEAL */
 
@@ -653,6 +1403,7 @@ const observer = new IntersectionObserver((entries) => {
   threshold:0.12
 });
 
+
 document.querySelectorAll(".reveal").forEach((element,index) => {
 
   element.style.transitionDelay = (index % 2) * 100 + "ms";
@@ -661,9 +1412,10 @@ document.querySelectorAll(".reveal").forEach((element,index) => {
 
 });
 
-/* MOUSE FOLLOWING SPOTLIGHT */
 
-document.querySelectorAll(".card").forEach(card => {
+/* MOUSE SPOTLIGHT */
+
+document.querySelectorAll(".project-card").forEach(card => {
 
   card.addEventListener("mousemove", event => {
 
@@ -672,16 +1424,10 @@ document.querySelectorAll(".card").forEach(card => {
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
 
-    card.style.setProperty("--mouse-x", x + "px");
-    card.style.setProperty("--mouse-y", y + "px");
+    card.style.setProperty("--mouse-x",x+"px");
+    card.style.setProperty("--mouse-y",y+"px");
 
   });
-
-});
-
-/* CARD RESET */
-
-document.querySelectorAll(".card").forEach(card => {
 
   card.addEventListener("mouseleave", () => {
 
