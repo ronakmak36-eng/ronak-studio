@@ -1,26 +1,369 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Ronak — business analysis, finance, marketing and practical digital experiments.">
-<title>The Lab — Ronak Studio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Lab | Ronak Studio</title>
+
 <style>
-.page-hero{padding:100px 0 70px}.page-hero h1{font:800 clamp(54px,8vw,100px)/.98 Manrope;letter-spacing:-.08em;margin:26px 0}.page-hero h1 em{color:#849e3f;font-style:normal}.page-lead{font:500 clamp(19px,2.3vw,25px)/1.5 Manrope;max-width:760px;color:#51554c}
-.page-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;padding:30px 0 120px}.portrait{width:100%;max-height:580px;object-fit:cover;object-position:center 25%;background:#e6e4dc}.story-copy p{line-height:1.8;color:#55594f}.story-copy h2{font:700 34px Manrope;letter-spacing:-.05em}.mini-label{font:10px 'DM Mono';letter-spacing:.12em;color:#777b70}
-.lab-list{background:#151812;color:#f2f3eb;padding:85px 0}.lab-item{display:grid;grid-template-columns:100px 1fr 1fr;gap:30px;padding:34px 0;border-top:1px solid #ffffff2b}.lab-num{font:11px 'DM Mono';color:#c9f36b}.lab-item h2{font:700 30px Manrope;margin:0 0 12px}.lab-item p{font-size:14px;line-height:1.7;color:#b6b9ad;margin:0}.lab-item .status{font:9px 'DM Mono';letter-spacing:.1em;color:#c9f36b;display:block;margin-bottom:12px}.lab-note{color:#b6b9ad;line-height:1.7;max-width:700px;margin-bottom:55px}
-.page-contact{padding:85px 0}.page-contact h2{font:700 clamp(38px,5vw,62px)/1.05 Manrope;letter-spacing:-.06em}.page-contact a{border-bottom:1px solid;padding-bottom:5px}
-@media(max-width:700px){.page-grid{grid-template-columns:1fr;gap:30px;padding-bottom:75px}.portrait{max-height:470px}.lab-item{grid-template-columns:42px 1fr;gap:15px}.lab-item>div:last-child{grid-column:2}.page-hero{padding-top:70px}}
-</style></head><body><div class="progress" id="progress"></div>
-<header class="nav wrap"><a class="brand" href="index.html"><span class="brand-mark">R.</span><span>RONAK<span class="brand-dot">/</span>STUDIO</span></a>
-<nav id="navLinks"><a href="introduction.html">Introduction</a><a href="index.html#work">Selected work</a><a href="lab.html">Lab</a><a href="index.html#approach">Approach</a><a class="nav-cta" href="mailto:ronak.mak.36@gmail.com">Let's talk <span>↗</span></a></nav><button class="menu" id="menu" aria-label="Toggle menu">☰</button></header>
-<main><section class="page-hero wrap"><div class="section-kicker">02 / THE LAB</div><h1>Things I build<br><em>to learn.</em></h1><p class="page-lead">A working shelf of experiments, analytical tools and practical concepts. Each one starts with a question, explores a possible solution and makes the thinking visible.</p></section>
-<section class="lab-list"><div class="wrap"><p class="lab-note">The Lab is for work in progress and independent explorations — not a list of client claims. Sample figures are illustrative unless explicitly stated otherwise.</p>
-<div class="lab-item"><div class="lab-num">01 / FINANCE</div><div><span class="status">ANALYTICAL CONCEPT</span><h2>Company Comparison Lab</h2></div><div><p>A framework for comparing companies through revenue, profitability, growth and key financial ratios — helping turn scattered financial statements into a more structured view.</p></div></div>
-<div class="lab-item"><div class="lab-num">02 / FINANCE</div><div><span class="status">INTERACTIVE TOOL CONCEPT</span><h2>Small Business Break-even</h2></div><div><p>Explore fixed costs, variable costs, selling price and contribution to understand how many units a business needs to sell before it reaches break-even.</p></div></div>
-<div class="lab-item"><div class="lab-num">03 / PERSONAL FINANCE</div><div><span class="status">PLANNER CONCEPT</span><h2>Monthly Budget Planner</h2></div><div><p>A simple way to organise income, essential expenses, flexible spending and savings goals, then see where the month’s money is going.</p></div></div>
-<div class="lab-item"><div class="lab-num">04 / RETAIL</div><div><span class="status">SOLUTION CONCEPT</span><h2>Stockwise</h2></div><div><p>An inventory and demand-planning idea that helps a small retailer spot stockout risk, identify fast movers and plan replenishment.</p></div></div>
-<div class="lab-item"><div class="lab-num">05 / MARKETING</div><div><span class="status">ANALYTICS CONCEPT</span><h2>Campaign Signal</h2></div><div><p>A campaign performance view connecting marketing spend to leads and outcomes, so decisions can focus on meaningful returns rather than reach alone.</p></div></div>
-<div class="lab-item"><div class="lab-num">06 / BUSINESS</div><div><span class="status">OPERATIONS CONCEPT</span><h2>Opsminute</h2></div><div><p>A lightweight daily operations board for making recurring tasks, ownership and progress easier for a small team to see.</p></div></div>
-</div></section><section class="page-contact wrap"><div class="section-kicker">HAVE A QUESTION?</div><h2>Let’s turn a messy<br>problem into a clear plan.</h2><p><a href="mailto:ronak.mak.36@gmail.com">ronak.mak.36@gmail.com ↗</a></p></section></main>
-<footer class="footer wrap"><span>© <span id="year"></span> RONAK</span><span>EXPERIMENT. LEARN. IMPROVE.</span><a href="index.html">BACK TO HOME ↑</a></footer><script src="assets/script.js"></script></body></html>
+:root {
+  --dark:#20231f;
+  --cream:#f5f4ed;
+  --lime:#c5ed65;
+  --muted:#77796f;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  background:var(--cream);
+  color:var(--dark);
+  font-family:Arial,sans-serif;
+}
+
+nav {
+  padding:25px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #deded5;
+}
+
+.logo {
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+nav a {
+  text-decoration:none;
+  color:var(--dark);
+  margin-left:25px;
+  font-size:13px;
+}
+
+.container {
+  max-width:1150px;
+  margin:auto;
+  padding:85px 30px;
+}
+
+.label {
+  color:#829d3b;
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:bold;
+  margin-bottom:25px;
+}
+
+h1 {
+  font-size:clamp(48px,8vw,100px);
+  letter-spacing:-5px;
+  line-height:1;
+  margin-bottom:30px;
+}
+
+h1 span {
+  color:#829d3b;
+}
+
+.intro {
+  max-width:600px;
+  font-size:17px;
+  line-height:1.9;
+  color:#686a62;
+}
+
+.stats {
+  display:flex;
+  gap:70px;
+  margin:65px 0;
+  padding:30px 0;
+  border-top:1px solid #d8d8ce;
+  border-bottom:1px solid #d8d8ce;
+}
+
+.stat strong {
+  display:block;
+  font-size:30px;
+  margin-bottom:8px;
+}
+
+.stat small {
+  color:var(--muted);
+  letter-spacing:1px;
+  font-size:11px;
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:30px;
+}
+
+h2 {
+  font-size:32px;
+  letter-spacing:-1px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.card {
+  background:#eaeae0;
+  padding:32px;
+  min-height:270px;
+  border:1px solid #deded2;
+  transition:.3s;
+  display:flex;
+  flex-direction:column;
+}
+
+.card:hover {
+  transform:translateY(-6px);
+  background:#e2e7d4;
+}
+
+.number {
+  color:#829d3b;
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:35px;
+}
+
+.category {
+  font-size:11px;
+  color:#829d3b;
+  letter-spacing:2px;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+
+.card h3 {
+  font-size:25px;
+  margin-bottom:14px;
+}
+
+.card p {
+  color:#686a62;
+  font-size:14px;
+  line-height:1.8;
+  flex-grow:1;
+}
+
+.card a {
+  display:inline-block;
+  margin-top:25px;
+  color:var(--dark);
+  text-decoration:none;
+  font-size:12px;
+  font-weight:bold;
+  border-bottom:1px solid #829d3b;
+  padding-bottom:6px;
+  width:max-content;
+}
+
+.note {
+  margin-top:75px;
+  background:var(--dark);
+  color:white;
+  padding:45px;
+}
+
+.note h2 {
+  color:var(--lime);
+  margin-bottom:15px;
+}
+
+.note p {
+  color:#c7c9bd;
+  line-height:1.8;
+  max-width:650px;
+}
+
+footer {
+  background:var(--dark);
+  color:white;
+  padding:30px;
+  text-align:center;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+@media(max-width:700px) {
+  nav {
+    padding:20px;
+  }
+
+  nav a {
+    margin-left:12px;
+    font-size:11px;
+  }
+
+  .container {
+    padding:55px 22px;
+  }
+
+  h1 {
+    letter-spacing:-2px;
+  }
+
+  .grid {
+    grid-template-columns:1fr;
+  }
+
+  .stats {
+    gap:25px;
+    flex-wrap:wrap;
+  }
+
+  .section-heading {
+    display:block;
+  }
+
+  .section-heading p {
+    margin-top:10px;
+  }
+
+  .note {
+    padding:30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">RONAK / STUDIO</div>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="introduction.html">About</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <div class="label">RONAK / STUDIO — EXPERIMENTAL SPACE</div>
+
+  <h1>THE <span>LAB.</span></h1>
+
+  <p class="intro">
+    A collection of experiments, analytical projects and
+    practical business solutions. This is where finance,
+    technology, marketing and creativity come together
+    to solve real-world problems.
+  </p>
+
+  <section class="stats">
+    <div class="stat">
+      <strong>05</strong>
+      <small>PROJECT CONCEPTS</small>
+    </div>
+
+    <div class="stat">
+      <strong>04</strong>
+      <small>EXPLORATION AREAS</small>
+    </div>
+
+    <div class="stat">
+      <strong>∞</strong>
+      <small>IDEAS TO EXPLORE</small>
+    </div>
+  </section>
+
+  <div class="section-heading">
+    <h2>Selected experiments.</h2>
+    <p>Ideas built around practical problems.</p>
+  </div>
+
+  <section class="grid">
+
+    <article class="card">
+      <div class="number">01 / FINANCE</div>
+      <div class="category">FINANCIAL ANALYSIS</div>
+      <h3>Stockwise</h3>
+      <p>
+        Explore retail inventory, stock visibility and
+        demand planning through a business-focused concept.
+      </p>
+      <a href="projects/stockwise.html">EXPLORE PROJECT ↗</a>
+    </article>
+
+    <article class="card">
+      <div class="number">02 / MARKETING</div>
+      <div class="category">LEAD GENERATION</div>
+      <h3>Leadloop</h3>
+      <p>
+        A lead tracking and follow-up concept designed
+        to help small businesses organise potential customers.
+      </p>
+      <a href="projects/leadloop.html">EXPLORE PROJECT ↗</a>
+    </article>
+
+    <article class="card">
+      <div class="number">03 / BUSINESS</div>
+      <div class="category">BUSINESS PLANNING</div>
+      <h3>MarginMap</h3>
+      <p>
+        Understand revenue, costs, pricing, profit margins
+        and break-even points for better business decisions.
+      </p>
+      <a href="projects/marginmap.html">EXPLORE PROJECT ↗</a>
+    </article>
+
+    <article class="card">
+      <div class="number">04 / MARKETING</div>
+      <div class="category">CAMPAIGN ANALYTICS</div>
+      <h3>Campaign Signal</h3>
+      <p>
+        Connect marketing expenditure with leads,
+        campaign performance and business outcomes.
+      </p>
+      <a href="projects/campaignsignal.html">EXPLORE PROJECT ↗</a>
+    </article>
+
+    <article class="card">
+      <div class="number">05 / OPERATIONS</div>
+      <div class="category">BUSINESS OPERATIONS</div>
+      <h3>Opsminute</h3>
+      <p>
+        A daily operations concept for organising tasks,
+        tracking progress and improving team coordination.
+      </p>
+      <a href="projects/opsminute.html">EXPLORE PROJECT ↗</a>
+    </article>
+
+  </section>
+
+  <section class="note">
+    <h2>Curiosity drives the process.</h2>
+    <p>
+      Every project begins with a question, a problem
+      or an observation. The goal is to explore ideas,
+      understand the numbers and develop practical solutions.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  RONAK / STUDIO — MAKE THE COMPLICATED WORK BETTER.
+</footer>
+
+</body>
+</html>
