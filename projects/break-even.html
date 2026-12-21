@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Break-even Calculator | Ronak Studio</title>
+
+<style>
+:root {
+  --dark:#20231f;
+  --cream:#f5f4ed;
+  --lime:#c5ed65;
+  --muted:#77796f;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  background:var(--cream);
+  color:var(--dark);
+  font-family:Arial,sans-serif;
+}
+
+nav {
+  padding:24px 8%;
+  display:flex;
+  justify-content:space-between;
+  border-bottom:1px solid #ddd;
+}
+
+.logo {
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+nav a {
+  color:var(--dark);
+  text-decoration:none;
+  margin-left:20px;
+  font-size:13px;
+}
+
+.container {
+  max-width:1100px;
+  margin:auto;
+  padding:75px 25px;
+}
+
+.label {
+  color:#829d3b;
+  letter-spacing:3px;
+  font-size:11px;
+  font-weight:bold;
+  margin-bottom:25px;
+}
+
+h1 {
+  font-size:clamp(45px,7vw,75px);
+  letter-spacing:-3px;
+  line-height:1.05;
+  margin-bottom:20px;
+}
+
+h1 span {
+  color:#829d3b;
+}
+
+.subtitle {
+  color:var(--muted);
+  line-height:1.8;
+  max-width:600px;
+  margin-bottom:45px;
+}
+
+.calculator {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+.panel {
+  background:#eaeae0;
+  padding:32px;
+  border:1px solid #ddd;
+}
+
+h2 {
+  font-size:22px;
+  margin-bottom:25px;
+}
+
+.field {
+  margin-bottom:22px;
+}
+
+label {
+  display:block;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:9px;
+}
+
+input {
+  width:100%;
+  padding:15px;
+  background:#f8f8f1;
+  border:1px solid #ccc;
+  font-size:16px;
+  outline:none;
+}
+
+input:focus {
+  border-color:#829d3b;
+}
+
+button {
+  width:100%;
+  padding:16px;
+  background:var(--dark);
+  color:white;
+  border:none;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:8px;
+}
+
+button:hover {
+  background:#829d3b;
+}
+
+.results {
+  background:var(--dark);
+  color:white;
+  padding:32px;
+}
+
+.results h2 {
+  color:var(--lime);
+}
+
+.result-item {
+  padding:20px 0;
+  border-bottom:1px solid #44483e;
+}
+
+.result-item small {
+  color:#c0c2b8;
+  display:block;
+  margin-bottom:9px;
+}
+
+.result-item strong {
+  font-size:27px;
+}
+
+.status {
+  margin-top:25px;
+  padding:17px;
+  background:#343a2d;
+  color:var(--lime);
+  line-height:1.6;
+  font-size:13px;
+}
+
+.note {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  margin-top:25px;
+}
+
+footer {
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:30px;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+@media(max-width:700px) {
+  .calculator {
+    grid-template-columns:1fr;
+  }
+
+  .container {
+    padding:50px 20px;
+  }
+
+  .panel,.results {
+    padding:24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">RONAK / STUDIO</div>
+  <div>
+    <a href="../index.html">Home</a>
+    <a href="../lab.html">The Lab</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <div class="label">BUSINESS ANALYTICS / TOOL 001</div>
+
+  <h1>BREAK-EVEN <span>CALCULATOR.</span></h1>
+
+  <p class="subtitle">
+    Understand how many units your business needs to sell
+    before it starts generating profit. Enter your numbers
+    and get an instant financial overview.
+  </p>
+
+  <section class="calculator">
+
+    <div class="panel">
+      <h2>Enter your business data</h2>
+
+      <div class="field">
+        <label for="price">Selling price per unit (₹)</label>
+        <input type="number" id="price" value="500" min="0" step="any">
+      </div>
+
+      <div class="field">
+        <label for="variable">Variable cost per unit (₹)</label>
+        <input type="number" id="variable" value="200" min="0" step="any">
+      </div>
+
+      <div class="field">
+        <label for="fixed">Monthly fixed costs (₹)</label>
+        <input type="number" id="fixed" value="30000" min="0" step="any">
+      </div>
+
+      <div class="field">
+        <label for="units">Expected monthly sales (units)</label>
+        <input type="number" id="units" value="150" min="0" step="any">
+      </div>
+
+      <button onclick="calculate()">CALCULATE RESULTS ↗</button>
+
+      <p class="note">
+        Fixed costs include rent, salaries and other regular
+        expenses. Variable costs change with production or sales.
+      </p>
+    </div>
+
+    <div class="results">
+      <h2>Your financial overview</h2>
+
+      <div class="result-item">
+        <small>Break-even quantity</small>
+        <strong id="beUnits">100 units</strong>
+      </div>
+
+      <div class="result-item">
+        <small>Break-even revenue</small>
+        <strong id="beRevenue">₹50,000</strong>
+      </div>
+
+      <div class="result-item">
+        <small>Contribution per unit</small>
+        <strong id="contribution">₹300</strong>
+      </div>
+
+      <div class="result-item">
+        <small>Estimated monthly profit / loss</small>
+        <strong id="profit">₹15,000</strong>
+      </div>
+
+      <div class="status" id="status">
+        Your business is expected to generate a profit.
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  RONAK / STUDIO — MAKE THE COMPLICATED WORK BETTER.
+</footer>
+
+<script>
+function calculate() {
+
+  const price = Number(document.getElementById("price").value);
+  const variable = Number(document.getElementById("variable").value);
+  const fixed = Number(document.getElementById("fixed").value);
+  const units = Number(document.getElementById("units").value);
+
+  const ids = ["price","variable","fixed","units"];
+
+  if (ids.some(id => {
+    const value = document.getElementById(id).value;
+    return value === "" || !Number.isFinite(Number(value)) || Number(value) < 0;
+  })) {
+    alert("Please enter valid non-negative numbers.");
+    return;
+  }
+
+  if (price <= variable) {
+    alert("Selling price must be greater than variable cost.");
+    return;
+  }
+
+  const contribution = price - variable;
+  const breakEven = fixed / contribution;
+  const revenue = breakEven * price;
+  const profit = (contribution * units) - fixed;
+
+  const money = n => "₹" + n.toLocaleString("en-IN", {
+    maximumFractionDigits: 2
+  });
+
+  document.getElementById("beUnits").textContent =
+    Math.ceil(breakEven).toLocaleString("en-IN") + " units";
+
+  document.getElementById("beRevenue").textContent =
+    money(revenue);
+
+  document.getElementById("contribution").textContent =
+    money(contribution);
+
+  document.getElementById("profit").textContent =
+    (profit < 0 ? "-" : "") + money(Math.abs(profit));
+
+  const status = document.getElementById("status");
+
+  if (profit > 0) {
+    status.textContent = "✓ Your business is expected to generate a profit.";
+  } else if (profit === 0) {
+    status.textContent = "Your business is exactly at break-even.";
+  } else {
+    status.textContent = "Your business is expected to make a loss. Consider increasing sales or reducing costs.";
+  }
+}
+
+calculate();
+</script>
+
+</body>
+</html>
